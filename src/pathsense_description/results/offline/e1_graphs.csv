@@ -1,4 +1,4 @@
 floor,rooms,hand_nodes,hand_edges,hand_loops,auto_nodes,auto_edges,auto_loops,auto_build_s,unattached,map_cells
-lower_ground,9,33,32,0,82,82,1,0.687,0,2344562
-ground,45,102,102,1,272,284,13,1.022,0,1773880
-first,43,103,103,1,273,286,14,1.335,0,2389927
+lower_ground,9,33,32,0,82,82,1,0.776,0,2344562
+ground,45,102,102,1,274,286,13,1.066,0,1773880
+first,43,103,103,1,273,286,14,1.594,0,2389927
