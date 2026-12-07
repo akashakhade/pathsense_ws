@@ -1,7 +1,9 @@
 <!--
   PathSense behaviour tree for NavigateThroughPoses (ROS 2 Jazzy).
-  Same as the Nav2 default (replanning + recovery) but WITHOUT the Spin recovery:
-  when the robot is blocked it clears the costmaps, backs up 0.3 m, waits, and replans.
+  Replanning + recovery, no Spin. Recovery takes turns (RoundRobin):
+    1st failure: clear the costmaps and wait 1 s (robot does not move), then try again
+    2nd failure: back up 0.15 m, then try again
+  Normal turning toward the path is done by the controller (rotate to heading), not by recovery.
 -->
 <root BTCPP_format="4" main_tree_to_execute="PathSenseThroughPoses">
   <BehaviorTree ID="PathSenseThroughPoses">
@@ -23,12 +25,14 @@
       </PipelineSequence>
       <ReactiveFallback name="RecoveryFallback">
         <GoalUpdated/>
-        <Sequence name="RecoveryActions">
-          <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_entirely_local_costmap"/>
-          <ClearEntireCostmap name="ClearGlobalCostmap-Subtree" service_name="global_costmap/clear_entirely_global_costmap"/>
-          <BackUp backup_dist="0.30" backup_speed="0.15"/>
-          <Wait wait_duration="1.0"/>
-        </Sequence>
+        <RoundRobin name="RecoveryActions">
+          <Sequence name="ClearAndWait">
+            <ClearEntireCostmap name="ClearLocalCostmap-Subtree" service_name="local_costmap/clear_entirely_local_costmap"/>
+            <ClearEntireCostmap name="ClearGlobalCostmap-Subtree" service_name="global_costmap/clear_entirely_global_costmap"/>
+            <Wait wait_duration="1.0"/>
+          </Sequence>
+          <BackUp backup_dist="0.15" backup_speed="0.15"/>
+        </RoundRobin>
       </ReactiveFallback>
     </RecoveryNode>
   </BehaviorTree>
