@@ -72,8 +72,9 @@ hand-drawn graphs; with them, 100\,\% of the routes cut by a blocked corridor ar
 by graph replanning (96\,\% with the hand-drawn graphs). Planning on the graph expands about
 780 times fewer nodes and runs about 900 times faster than A* on the 5\,cm grid. Choosing the
 stairwell on the combined building graph shortens 48\,\% of cross-floor missions, by
-5.4\,\% on average. In closed-loop Gazebo runs the robot reached every goal room, up to 70\,m from the
-entrance, on its first task and without any mapping run.
+5.4\,\% on average. In closed-loop Gazebo runs the robot reached all 16 goal rooms without any mapping run,
+including 12 of 12 in worlds cluttered with boxes that are not on the plan, against 8 of 12
+for a SLAM baseline without the graph.
 \end{abstract}
 
 \begin{IEEEkeywords}
