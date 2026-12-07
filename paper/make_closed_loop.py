@@ -11,9 +11,9 @@ rows = []
 for f in sorted(glob.glob(os.path.join(runs, '*', os.environ.get('WORLD_GLOB', '*'), '*', 'legs.csv'))):
     rows += list(csv.DictReader(open(f)))
 
-NAMES = {'slam_direct': 'SLAM, no graph', 'prior_graph': 'Plan prior + graph (ours)',
+NAMES = {'slam_direct': 'SLAM', 'prior_graph': 'Plan + graph',
          'slam_graph': 'SLAM + hand graph', 'hybrid_graph': 'Hybrid (ours)', 'oracle': 'Oracle map'}
-WORLDS = {'original': 'as built', 'clutter': '12 boxes not in plan', 'blocked': 'corridor blocked'}
+WORLDS = {'original': 'as built', 'clutter': '+12 boxes', 'blocked': 'blocked'}
 
 
 def ms(v):
@@ -57,13 +57,13 @@ this small study cannot yet show how often the failure occurs or how well the fi
 works; a larger set of seeds is needed.
 
 \begin{table}[t]
-\caption{Closed-loop navigation on the ground floor (Gazebo, mean per leg; Recov. = Nav2 recoveries per leg)}
+\caption{Closed-loop navigation on the ground floor (Gazebo, mean per leg). Plan + graph = ours; SLAM = SLAM Toolbox with no graph; +12 boxes = obstacles not on the plan; Cl. = minimum clearance; Rec. = Nav2 recoveries per leg}
 \label{tab:closed}
 \centering
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{llccccc}
 \toprule
-Method & World & Success & Time [s] & Path [m] & Min. cl. [m] & Recov. \\
+Method & World & Succ. & Time [s] & Path [m] & Cl. [m] & Rec. \\
 \midrule
 %s
 \bottomrule
