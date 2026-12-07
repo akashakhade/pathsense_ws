@@ -10,19 +10,47 @@
 \usepackage{booktabs}
 \usepackage{url}
 
+\makeatletter
+\newcommand{\linebreakand}{%
+  \end{@IEEEauthorhalign}
+  \hfill\mbox{}\par
+  \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\makeatother
+
 \begin{document}
 
 \title{Floor-Plan-Driven Hybrid Metric--Topological Navigation with Risk-Aware Routing for Multi-Floor Indoor Service Robots}
 
 \author{\IEEEauthorblockN{Akash Sandeep Akhade}
 \IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\
-\textit{Bharati Vidyapeeth's College of Engineering}\\
-Lavale, Pune, India}
+\textit{Bharati Vidyapeeth's College} \\
+\textit{of Engineering, Lavale} \\
+Pune, India}
 \and
-\IEEEauthorblockN{Prof. Ashwini Bhapkar}
+\IEEEauthorblockN{Kundan Bhatkar}
 \IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\
-\textit{Bharati Vidyapeeth's College of Engineering}\\
-Lavale, Pune, India}
+\textit{Bharati Vidyapeeth's College} \\
+\textit{of Engineering, Lavale} \\
+Pune, India}
+\and
+\IEEEauthorblockN{Pranav Kulkarni}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\
+\textit{Bharati Vidyapeeth's College} \\
+\textit{of Engineering, Lavale} \\
+Pune, India}
+\linebreakand
+\IEEEauthorblockN{Onkar Pawar}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\
+\textit{Bharati Vidyapeeth's College} \\
+\textit{of Engineering, Lavale} \\
+Pune, India}
+\and
+\IEEEauthorblockN{Prof. Kumkum Bala}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\
+\textit{Bharati Vidyapeeth's College} \\
+\textit{of Engineering, Lavale} \\
+Pune, India}
 }
 
 \maketitle
