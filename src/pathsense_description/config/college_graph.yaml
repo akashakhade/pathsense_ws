@@ -21,90 +21,90 @@ nodes:
   "J16": {x: 68.60, y: -15.60, type: corridor}
   "J17": {x: 68.60, y: -11.20, type: corridor}
   "c_130": {x: 13.63, y: 15.80, type: corridor}
-  "130": {x: 13.63, y: 19.20, type: room}
+  "130": {x: 13.63, y: 18.40, type: room}
   "c_129": {x: 22.55, y: 15.80, type: corridor}
-  "129": {x: 22.55, y: 19.20, type: room}
+  "129": {x: 22.55, y: 18.40, type: room}
   "c_128": {x: 28.23, y: 15.80, type: corridor}
-  "128": {x: 28.23, y: 19.20, type: room}
+  "128": {x: 28.23, y: 18.40, type: room}
   "c_127": {x: 30.25, y: 15.80, type: corridor}
-  "127": {x: 30.25, y: 19.20, type: room}
+  "127": {x: 30.25, y: 18.40, type: room}
   "c_126": {x: 32.10, y: 15.80, type: corridor}
-  "126": {x: 32.10, y: 19.20, type: room}
+  "126": {x: 32.10, y: 18.40, type: room}
   "c_125": {x: 34.42, y: 15.80, type: corridor}
-  "125": {x: 34.42, y: 19.10, type: room}
+  "125": {x: 34.42, y: 18.30, type: room}
   "c_124": {x: 42.02, y: 15.80, type: corridor}
-  "124": {x: 42.02, y: 19.10, type: room}
+  "124": {x: 42.02, y: 18.30, type: room}
   "c_123": {x: 50.74, y: 15.80, type: corridor}
-  "123": {x: 50.74, y: 19.10, type: room}
+  "123": {x: 50.74, y: 18.30, type: room}
   "c_122": {x: 53.10, y: 15.80, type: corridor}
-  "122": {x: 53.10, y: 19.10, type: room}
+  "122": {x: 53.10, y: 18.30, type: room}
   "c_121": {x: 56.45, y: 15.80, type: corridor}
-  "121": {x: 56.45, y: 19.10, type: room}
+  "121": {x: 56.45, y: 18.30, type: room}
   "c_120": {x: 61.40, y: 15.80, type: corridor}
-  "120": {x: 61.40, y: 19.10, type: room}
+  "120": {x: 61.40, y: 18.30, type: room}
   "c_138": {x: 16.90, y: 10.30, type: corridor}
-  "138": {x: 13.70, y: 10.30, type: room}
+  "138": {x: 14.50, y: 10.30, type: room}
   "c_139": {x: 16.90, y: 4.35, type: corridor}
-  "139": {x: 13.70, y: 4.35, type: room}
+  "139": {x: 14.50, y: 4.35, type: room}
   "c_131": {x: 16.90, y: 10.05, type: corridor}
-  "131": {x: 19.80, y: 10.05, type: room}
+  "131": {x: 19.30, y: 10.05, type: room}
   "c_132": {x: 16.90, y: 7.95, type: corridor}
-  "132": {x: 19.80, y: 7.95, type: room}
+  "132": {x: 19.30, y: 7.95, type: room}
   "c_133": {x: 16.90, y: 5.50, type: corridor}
-  "133": {x: 19.80, y: 5.50, type: room}
+  "133": {x: 19.30, y: 5.50, type: room}
   "c_134": {x: 16.90, y: 2.35, type: corridor}
-  "134": {x: 20.10, y: 2.35, type: room}
+  "134": {x: 19.30, y: 2.35, type: room}
   "c_135": {x: 16.90, y: -1.35, type: corridor}
-  "135": {x: 20.10, y: -1.35, type: room}
+  "135": {x: 19.30, y: -1.35, type: room}
   "c_136": {x: 16.90, y: -4.80, type: corridor}
-  "136": {x: 20.10, y: -4.80, type: room}
+  "136": {x: 19.30, y: -4.80, type: room}
   "c_137": {x: 16.90, y: -8.30, type: corridor}
-  "137": {x: 20.10, y: -8.30, type: room}
+  "137": {x: 19.30, y: -8.30, type: room}
   "c_116": {x: 56.30, y: 10.65, type: corridor}
-  "116": {x: 53.10, y: 10.65, type: room}
+  "116": {x: 53.90, y: 10.65, type: room}
   "c_115": {x: 56.30, y: 5.22, type: corridor}
-  "115": {x: 53.10, y: 5.22, type: room}
+  "115": {x: 53.90, y: 5.22, type: room}
   "c_114": {x: 56.30, y: -1.08, type: corridor}
-  "114": {x: 53.10, y: -1.08, type: room}
+  "114": {x: 53.90, y: -1.08, type: room}
   "c_113": {x: 56.30, y: -7.05, type: corridor}
-  "113": {x: 53.10, y: -7.05, type: room}
+  "113": {x: 53.90, y: -7.05, type: room}
   "c_119": {x: 68.15, y: 15.80, type: corridor}
-  "119": {x: 68.15, y: 12.50, type: room}
+  "119": {x: 68.15, y: 13.30, type: room}
   "c_118": {x: 56.30, y: 6.30, type: corridor}
-  "118": {x: 59.50, y: 6.30, type: room}
+  "118": {x: 58.70, y: 6.30, type: room}
   "c_117": {x: 56.30, y: -1.00, type: corridor}
-  "117": {x: 59.50, y: -1.00, type: room}
-  "112": {x: 68.60, y: -7.70, type: room}
+  "117": {x: 58.70, y: -1.00, type: room}
+  "112": {x: 68.60, y: -8.50, type: room}
   "c_101": {x: 11.69, y: -20.20, type: corridor}
-  "101": {x: 11.69, y: -23.45, type: room}
+  "101": {x: 11.69, y: -22.70, type: room}
   "c_102": {x: 16.81, y: -20.20, type: corridor}
-  "102": {x: 16.81, y: -23.45, type: room}
+  "102": {x: 16.81, y: -22.70, type: room}
   "c_103": {x: 22.55, y: -11.50, type: corridor}
-  "103": {x: 22.55, y: -14.90, type: room}
+  "103": {x: 22.55, y: -14.10, type: room}
   "c_104": {x: 28.28, y: -11.50, type: corridor}
-  "104": {x: 28.28, y: -14.90, type: room}
+  "104": {x: 28.28, y: -14.10, type: room}
   "c_105": {x: 30.75, y: -11.50, type: corridor}
   "d_105": {x: 30.75, y: -13.50, type: door}
-  "105": {x: 30.75, y: -16.50, type: room}
+  "105": {x: 30.75, y: -15.70, type: room}
   "c_106": {x: 32.50, y: -11.50, type: corridor}
   "d_106": {x: 32.50, y: -13.50, type: door}
-  "106": {x: 32.50, y: -16.50, type: room}
+  "106": {x: 32.50, y: -15.70, type: room}
   "c_107": {x: 38.50, y: -11.60, type: corridor}
-  "107": {x: 38.50, y: -14.05, type: room}
+  "107": {x: 38.50, y: -13.80, type: room}
   "c_107A": {x: 38.50, y: -18.25, type: corridor}
-  "107A": {x: 35.80, y: -18.25, type: room}
-  "107E": {x: 41.20, y: -18.25, type: room}
+  "107A": {x: 36.60, y: -18.25, type: room}
+  "107E": {x: 40.40, y: -18.25, type: room}
   "c_107B": {x: 38.50, y: -23.75, type: corridor}
-  "107B": {x: 35.80, y: -23.75, type: room}
-  "107D": {x: 41.20, y: -23.75, type: room}
+  "107B": {x: 36.60, y: -23.75, type: room}
+  "107D": {x: 40.40, y: -23.75, type: room}
   "c_108": {x: 49.00, y: -11.50, type: corridor}
-  "108": {x: 49.00, y: -14.60, type: room}
+  "108": {x: 49.00, y: -13.80, type: room}
   "c_109": {x: 54.30, y: -11.50, type: corridor}
-  "109": {x: 54.30, y: -14.60, type: room}
+  "109": {x: 54.30, y: -13.80, type: room}
   "c_110": {x: 57.69, y: -15.60, type: corridor}
-  "110": {x: 57.69, y: -19.00, type: room}
+  "110": {x: 57.69, y: -18.20, type: room}
   "c_111": {x: 62.90, y: -15.60, type: corridor}
-  "111": {x: 62.90, y: -19.00, type: room}
+  "111": {x: 62.90, y: -18.20, type: room}
 edges:
   - ["101", "c_101"]
   - ["102", "c_102"]

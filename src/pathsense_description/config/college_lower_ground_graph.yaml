@@ -13,28 +13,28 @@ nodes:
   "J8": {x: 51.80, y: -14.00, type: corridor}
   "c_01": {x: 9.30, y: 3.92, type: corridor}
   "d_01": {x: 8.50, y: 3.92, type: door}
-  "01": {x: 5.50, y: 3.92, type: room}
+  "01": {x: 6.30, y: 3.92, type: room}
   "c_02": {x: 9.16, y: -9.26, type: corridor}
   "d_02": {x: 7.70, y: -9.14, type: door}
-  "02": {x: 4.70, y: -9.14, type: room}
+  "02": {x: 5.50, y: -9.14, type: room}
   "c_03": {x: 8.97, y: -11.64, type: corridor}
   "d_03": {x: 7.20, y: -11.50, type: door}
-  "03": {x: 4.20, y: -11.50, type: room}
+  "03": {x: 5.00, y: -11.50, type: room}
   "c_04": {x: 8.90, y: -23.06, type: corridor}
-  "04": {x: 12.00, y: -23.05, type: room}
+  "04": {x: 11.20, y: -23.05, type: room}
   "c_05": {x: 17.72, y: -3.70, type: corridor}
   "d_05": {x: 17.72, y: -2.90, type: door}
-  "05": {x: 17.72, y: 0.10, type: room}
+  "05": {x: 17.72, y: -0.70, type: room}
   "c_09": {x: 46.85, y: -3.70, type: corridor}
   "d_09": {x: 46.85, y: -2.90, type: door}
-  "09": {x: 46.85, y: 0.10, type: room}
+  "09": {x: 46.85, y: -0.70, type: room}
   "c_06": {x: 21.18, y: -3.70, type: corridor}
   "d_06": {x: 21.18, y: -4.60, type: door}
-  "06": {x: 21.18, y: -7.60, type: room}
+  "06": {x: 21.18, y: -6.80, type: room}
   "c_07": {x: 38.16, y: -3.70, type: corridor}
   "d_07": {x: 38.16, y: -4.60, type: door}
-  "07": {x: 38.16, y: -7.60, type: room}
-  "10": {x: 55.00, y: -14.12, type: room}
+  "07": {x: 38.16, y: -6.80, type: room}
+  "10": {x: 54.20, y: -14.12, type: room}
 edges:
   - ["01", "d_01"]
   - ["02", "d_02"]
