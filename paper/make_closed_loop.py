@@ -38,13 +38,23 @@ for (world, cond), g in sorted(groups.items()):
 n_legs = len(rows)
 out = r"""In closed loop, the complete stack (Gazebo, Nav2, AMCL or SLAM Toolbox, and the
 route-graph navigator) drove the robot from the entrance through the same seeded sequence of
-four rooms on the ground floor (Table~\ref{tab:closed}, %d legs, simulation time). Both
-methods reached every room. The plan-prior method did so without any mapping run: the robot
-localised on the plan from the start, needed fewer Nav2 recoveries (1 against 4) and kept
-a slightly larger minimum distance to obstacles, because the graph route follows the corridor
-centre lines; its paths were about 5\,\%% longer for the same reason. The SLAM baseline
-reaches the same rooms here only because the goal coordinates were given to it; without
-the plan it has no room names to plan with.
+four rooms on the ground floor (Table~\ref{tab:closed}, %d legs, simulation time), once in
+the world as built and once with twelve boxes that are not on the plan. Both methods
+reached every room. The plan-prior method did so without any mapping run: the robot
+localised on the plan from the start and needed fewer Nav2 recoveries (1 against 4 in the
+world as built, 0 against 2 with the boxes). Its paths were about 5\,\%% longer because the
+graph route follows the corridor centre lines; the minimum clearance was similar for both
+methods (0.38--0.45\,m). The boxes were detected by the
+LiDAR and avoided by the local costmap without changing the graph route.
+
+One earlier run in the cluttered world failed all four legs: two boxes lay on route
+waypoints, Nav2 cannot plan \emph{to} a pose inside an obstacle and abandoned the route,
+and graph replanning then restarted from a node cut off behind the blocked edge. We
+therefore drop intermediate waypoints that the live costmap shows inside an obstacle,
+retry once before blocking an edge, and restart from the nearest node that still has a
+route. In the repeated run (Table~\ref{tab:closed}) the planning failure did not recur, so
+this small study cannot yet show how often the failure occurs or how well the fix
+works; a larger set of seeds is needed.
 
 \begin{table}[t]
 \caption{Closed-loop navigation on the ground floor (Gazebo, mean per leg; Recov. = Nav2 recoveries per leg)}
