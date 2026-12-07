@@ -215,8 +215,10 @@ class GraphNavigator(BasicNavigator):
             self.arm_r.publish(Float64(data=ARM_FOLDED))
             rclpy.spin_once(self, timeout_sec=0.1)
 
-    def poses_for(self, path_nodes, spacing=2.5):
-        pts = self.g.waypoints(path_nodes, spacing)
+    def poses_for(self, path_nodes):
+        # only the corners of the route (plus a pose every 8 m): Nav2 replans every segment
+        # once per second, so fewer poses keep the planner cheap on a slow laptop
+        pts = self.g.key_waypoints(path_nodes)
         prev = self.g.xy(path_nodes[0])
         stamp = self.get_clock().now().to_msg()
         poses = []
@@ -310,9 +312,13 @@ class GraphNavigator(BasicNavigator):
                 best, arg = d, (a, b)
         return arg if best < 3.0 else None
 
+    STALL_S = 45.0       # sim seconds without 0.3 m of progress -> give up on this route
+    STALL_M = 0.3
+
     def _drive(self, poses, goal, length, t_start, timeout, on_feedback):
         self.goThroughPoses(poses)
         last, recoveries = 0.0, 0
+        best_left, t_best, anchor = math.inf, self.sim_now(), None
         self.set_status(f'Going to {goal}: {length:.1f} m')
         while not self.isTaskComplete():
             if 'stop' in self.commands:
@@ -331,12 +337,29 @@ class GraphNavigator(BasicNavigator):
                 if cp is not None:
                     self.last_xy = (cp.pose.position.x, cp.pose.position.y)
                 recoveries = max(recoveries, int(getattr(fb, 'number_of_recoveries', 0)))
+                # stall watchdog: Nav2 can keep retrying (or turn on the spot) for minutes
+                # without getting anywhere; hand the problem back to graph-level replanning.
+                # Progress = closer to the goal, or moved (a detour); 0.0 m means no path yet.
+                left = fb.distance_remaining
+                moved = anchor is not None and self.last_xy is not None and \
+                    math.dist(anchor, self.last_xy) > 2 * self.STALL_M
+                if (0.0 < left < best_left - self.STALL_M) or moved or anchor is None:
+                    if left > 0.0:
+                        best_left = min(best_left, left)
+                    t_best, anchor = self.sim_now(), self.last_xy
+                elif self.sim_now() - t_best > self.STALL_S:
+                    self.get_logger().warn(f'  no progress for {self.STALL_S:.0f} s '
+                                           f'({fb.distance_remaining:.1f} m left, {recoveries} Nav2 recoveries): '
+                                           'cancelling this route')
+                    self.cancelTask()
+                    return 'stalled', recoveries
                 self.status_text = f'Going to {goal}: {fb.distance_remaining:.1f} m left'
                 if on_feedback:
                     on_feedback(fb)
                 if time.time() - last > 3.0:
                     left = getattr(fb, 'number_of_poses_remaining', '?')
-                    self.get_logger().info(f'  to {goal}: {fb.distance_remaining:5.1f} m, {left} poses left')
+                    self.get_logger().info(f'  to {goal}: {fb.distance_remaining:5.1f} m, {left} poses left, '
+                                           f'{recoveries} recoveries')
                     last = time.time()
         return self.getResult(), recoveries
 

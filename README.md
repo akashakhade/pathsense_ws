@@ -71,6 +71,13 @@ source install/setup.bash
 
 ## Run
 
+### Presentation demo (one command)
+```bash
+ros2 run pathsense_description demo.sh            # ground floor; then type a room number, e.g. 17
+```
+Starts Gazebo (headless), Nav2 and RViz in order, waits until each is ready, and stops everything
+cleanly on `q` or Ctrl+C. Made for a slow laptop. Step-by-step guide and troubleshooting: [DEMO.md](DEMO.md).
+
 ### Look at the robot in RViz
 ```bash
 ros2 launch pathsense_description display.launch.py
