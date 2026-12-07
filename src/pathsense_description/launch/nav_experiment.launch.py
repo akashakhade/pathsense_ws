@@ -48,10 +48,17 @@ def nav2_params(mode, base_file, map_topic):
         p['amcl'] = {'ros__parameters': {
             'use_sim_time': True,
             'base_frame_id': 'base_footprint', 'odom_frame_id': 'odom', 'global_frame_id': 'map',
-            'scan_topic': '/scan', 'robot_model_type': 'nav2_amcl::DifferentialMotionModel',
-            'laser_model_type': 'likelihood_field', 'max_beams': 60, 'laser_max_range': 12.0,
+            # Omni model: a tracked (skid-steer) robot slips sideways a little when it turns on the
+            # spot. The differential model reads that slip as a large heading change, spreads the
+            # particles on every turn and AMCL gets lost (measured: 9 m error after one turn).
+            'scan_topic': '/scan', 'robot_model_type': 'nav2_amcl::OmniMotionModel',
+            'laser_model_type': 'likelihood_field', 'max_beams': 120, 'laser_max_range': 12.0,
             'min_particles': 500, 'max_particles': 2000, 'update_min_d': 0.15, 'update_min_a': 0.2,
-            'alpha1': 0.2, 'alpha2': 0.2, 'alpha3': 0.2, 'alpha4': 0.2, 'alpha5': 0.2,
+            # odometry noise: Gazebo's odometry is exact, so small values. With the Nav2 default
+            # (0.2) the particles spread on every turn and jump to look-alike places on the plan
+            # (measured: a pose 5 m away fits as well as the true one in the ground-floor wings).
+            # On the real robot, raise these to match its wheel/track odometry.
+            'alpha1': 0.05, 'alpha2': 0.05, 'alpha3': 0.05, 'alpha4': 0.05, 'alpha5': 0.05,
             'transform_tolerance': 0.5, 'tf_broadcast': True,
             'set_initial_pose': True,
             'initial_pose': {'x': 0.0, 'y': 0.0, 'z': 0.0, 'yaw': 0.0}}}

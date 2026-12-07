@@ -12,6 +12,7 @@
 
   <xacro:arg name="use_gazebo" default="true"/>
   <xacro:arg name="use_tof"    default="true"/>
+  <xacro:arg name="use_cameras" default="true"/>
   <xacro:arg name="arm_start"  default="0.40"/>
 
   <xacro:include filename="$(find pathsense_description)/urdf/materials.xacro"/>
@@ -464,7 +465,7 @@
   <!-- ===================== Gazebo Harmonic plugins and sensors ===================== -->
   <xacro:if value="$(arg use_gazebo)">
     <xacro:include filename="$(find pathsense_description)/urdf/gazebo.xacro"/>
-    <xacro:pathsense_gazebo use_tof="$(arg use_tof)" arm_start="$(arg arm_start)"/>
+    <xacro:pathsense_gazebo use_tof="$(arg use_tof)" arm_start="$(arg arm_start)" use_cameras="$(arg use_cameras)"/>
   </xacro:if>
 
 </robot>

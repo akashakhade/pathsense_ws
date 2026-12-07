@@ -144,3 +144,14 @@ def test_map_metrics_and_trajectory():
     t = metrics.trajectory_stats(traj, RiskField(gt))
     assert t['path_length'] == pytest.approx(2.0)
     assert 0.0 < t['min_clearance'] < 3.0
+
+
+def test_key_waypoints_are_few_and_end_at_goal():
+    g = RouteGraph.load(os.path.join(PKG, 'config', 'auto', 'ground_graph.yaml'))
+    path, _ = g.route('lobby', '17')
+    full = g.waypoints(path)
+    key = g.key_waypoints(path)
+    assert len(key) < len(full)
+    assert np.allclose(key[-1][:2], full[-1][:2])
+    for a, b in zip(key, key[1:]):
+        assert math.dist(a[:2], b[:2]) <= 8.0 + 1e-6

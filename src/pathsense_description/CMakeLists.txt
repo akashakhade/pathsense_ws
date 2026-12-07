@@ -24,6 +24,7 @@ install(PROGRAMS
   scripts/offline_planning_eval.py
   scripts/analyze_results.py
   scripts/run_experiments.sh
+  scripts/demo.sh
   DESTINATION lib/${PROJECT_NAME})
 
 if(BUILD_TESTING)

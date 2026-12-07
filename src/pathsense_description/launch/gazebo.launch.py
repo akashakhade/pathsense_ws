@@ -27,11 +27,13 @@ def generate_launch_description():
     world = LaunchConfiguration('world')
     use_rviz = LaunchConfiguration('rviz')
     use_tof = LaunchConfiguration('use_tof')
+    use_cameras = LaunchConfiguration('use_cameras')
 
     color_split = os.path.join(get_package_prefix('pathsense_description'),
                                'lib', 'pathsense_description', 'urdf_color_split.py')
     robot_description = ParameterValue(
-        Command([color_split, ' ', xacro_file, ' use_gazebo:=true use_tof:=', use_tof]),
+        Command([color_split, ' ', xacro_file, ' use_gazebo:=true use_tof:=', use_tof,
+                 ' use_cameras:=', use_cameras]),
         value_type=str)
 
     gz_sim = IncludeLaunchDescription(
@@ -68,6 +70,8 @@ def generate_launch_description():
                                           '(used by run_experiments.sh)'),
         DeclareLaunchArgument('use_tof', default_value='true',
                               description='Simulate the 6 ToF edge sensors (set false on slow laptops)'),
+        DeclareLaunchArgument('use_cameras', default_value='true',
+                              description='Simulate the front and stair cameras (set false on slow laptops)'),
         DeclareLaunchArgument('x', default_value='0.0'),
         DeclareLaunchArgument('y', default_value='0.0'),
         DeclareLaunchArgument('yaw', default_value='0.0'),
