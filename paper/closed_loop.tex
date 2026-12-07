@@ -1,0 +1,24 @@
+In closed loop, the complete stack (Gazebo, Nav2, AMCL or SLAM Toolbox, and the
+route-graph navigator) drove the robot from the entrance through the same seeded sequence of
+four rooms on the ground floor (Table~\ref{tab:closed}, 8 legs, simulation time). Both
+methods reached every room. The plan-prior method did so without any mapping run: the robot
+localised on the plan from the start, needed fewer Nav2 recoveries (1 against 4) and kept
+a slightly larger minimum distance to obstacles, because the graph route follows the corridor
+centre lines; its paths were about 5\,\% longer for the same reason. The SLAM baseline
+reaches the same rooms here only because the goal coordinates were given to it; without
+the plan it has no room names to plan with.
+
+\begin{table}[t]
+\caption{Closed-loop navigation on the ground floor (Gazebo, mean per leg; Recov. = Nav2 recoveries per leg)}
+\label{tab:closed}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccccc}
+\toprule
+Method & World & Success & Time [s] & Path [m] & Min. cl. [m] & Recov. \\
+\midrule
+Plan prior + graph (ours) & as built & 4/4 & 88.9 $\pm$ 21.2 & 38.4 $\pm$ 10.7 & 0.45 & 0.2 \\
+SLAM, no graph & as built & 4/4 & 83.2 $\pm$ 25.8 & 36.6 $\pm$ 12.0 & 0.40 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
