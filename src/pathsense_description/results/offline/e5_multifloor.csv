@@ -1,0 +1,301 @@
+start,goal,floors_crossed,optimal_m,naive_m,saving_pct,stairs_used,plan_ms
+lower_ground:09,ground:03,1,128.38,128.38,0.0,stair_Stair04,0.39
+ground:13,first:137,1,101.55,101.55,0.0,stair_Stair02,0.43
+first:128,ground:31,1,67.54,67.54,0.0,stair_Stair06,0.18
+ground:24,first:120,1,72.03,72.03,0.0,stair_Stair05,0.17
+ground:19,first:120,1,63.57,63.57,0.0,stair_Stair04,0.08
+lower_ground:05,first:117,2,141.24,141.24,0.0,stair_Stair03 stair_Stair03,0.27
+first:130,ground:12,1,130.21,134.04,2.85,stair_Stair05,0.6
+ground:42,first:135,1,70.45,75.43,6.59,stair_Stair01,0.24
+first:108,ground:39,1,100.22,100.22,-0.0,stair_Stair02,0.39
+first:107E,ground:26,1,99.81,99.81,-0.0,stair_Stair02,0.38
+ground:38,first:106,1,85.82,85.82,-0.0,stair_Stair01,0.25
+ground:13,first:114,1,88.72,89.9,1.31,stair_Stair03,0.23
+ground:21,lower_ground:04,1,101.92,132.7,23.2,stair_Stair03,0.33
+first:108,ground:38,1,96.36,96.36,-0.0,stair_Stair02,0.36
+first:114,ground:15,1,90.94,98.77,7.92,stair_Stair04,0.34
+first:104,ground:45,1,88.67,125.85,29.54,stair_Stair06,0.19
+ground:38,first:118,1,118.18,123.68,4.44,stair_Stair06,0.53
+first:104,ground:12,1,94.1,94.1,-0.0,stair_Stair02,0.34
+first:139,ground:43,1,67.88,74.36,8.71,stair_Stair06,0.17
+first:110,ground:23,1,99.48,99.48,-0.0,stair_Stair03,0.37
+first:107B,ground:27,1,106.49,106.49,0.0,stair_Stair02,0.31
+first:108,ground:37,1,91.66,91.66,0.0,stair_Stair02,0.34
+first:106,ground:36,1,84.37,107.84,21.76,stair_Stair01,0.2
+first:127,ground:20,1,82.97,118.16,29.78,stair_Stair05,0.22
+ground:33,first:132,1,61.73,61.73,0.0,stair_Stair06,0.21
+ground:13,first:121,1,85.2,107.56,20.79,stair_Stair04,0.18
+ground:26,first:107A,1,99.81,104.87,4.83,stair_Stair02,0.38
+first:136,ground:18,1,114.68,119.03,3.66,stair_Stair02,0.47
+ground:38,first:130,1,71.43,80.48,11.25,stair_Stair06,0.24
+first:122,ground:01,1,117.22,117.22,-0.0,stair_Stair05,0.44
+ground:35,first:135,1,61.47,61.47,0.0,stair_Stair01,0.19
+lower_ground:02,ground:16,1,91.74,91.74,-0.0,stair_Stair03,0.15
+first:138,ground:05,1,89.17,91.82,2.89,stair_Stair01,0.35
+lower_ground:09,first:116,2,115.42,115.42,0.0,stair_Stair04 stair_Stair04,0.24
+first:126,lower_ground:07,2,145.24,150.05,3.2,stair_Stair04 stair_Stair04,0.61
+ground:26,first:118,1,85.35,85.35,0.0,stair_Stair05,0.23
+ground:21,first:130,1,94.62,108.5,12.79,stair_Stair05,0.32
+ground:05,first:139,1,83.22,113.85,26.91,stair_Stair01,0.26
+first:109,ground:09,1,68.74,68.74,0.0,stair_Stair02,0.23
+ground:18,lower_ground:09,1,82.7,82.7,0.0,stair_Stair04,0.19
+ground:23,first:129,1,80.17,80.17,0.0,stair_Stair05,0.26
+lower_ground:04,ground:02,1,123.7,123.7,-0.0,stair_Stair03,0.21
+ground:06,lower_ground:10,1,113.12,137.43,17.69,stair_Stair04,0.43
+first:136,lower_ground:03,2,159.06,172.61,7.85,stair_Stair02 stair_Stair02,0.63
+first:137,ground:15,1,111.12,122.47,9.27,stair_Stair02,0.47
+lower_ground:01,ground:41,1,116.26,116.26,-0.0,stair_Stair02,0.21
+first:118,lower_ground:06,2,145.32,145.32,0.0,stair_Stair04 stair_Stair04,0.72
+ground:36,first:121,1,110.11,116.26,5.29,stair_Stair06,0.41
+first:138,ground:06,1,91.32,93.97,2.82,stair_Stair01,0.31
+first:107B,lower_ground:04,2,153.61,154.11,0.33,stair_Stair02 stair_Stair03,0.59
+ground:31,first:104,1,88.75,88.75,-0.0,stair_Stair06,0.3
+first:137,lower_ground:06,2,156.76,177.31,11.59,stair_Stair02 stair_Stair02,0.63
+ground:25,first:139,1,82.54,102.5,19.47,stair_Stair06,0.29
+ground:43,first:122,1,100.02,100.02,-0.0,stair_Stair06,0.4
+first:133,ground:11,1,116.3,128.46,9.46,stair_Stair02,0.45
+first:107,ground:20,1,100.55,100.99,0.43,stair_Stair04,0.4
+ground:03,first:127,1,99.33,101.48,2.12,stair_Stair06,0.42
+first:130,ground:32,1,60.26,60.26,-0.0,stair_Stair06,0.11
+ground:05,lower_ground:04,1,106.4,111.78,4.81,stair_Stair03,0.38
+first:104,ground:08,1,73.05,73.05,0.0,stair_Stair02,0.28
+ground:42,first:107B,1,113.36,119.93,5.48,stair_Stair01,0.4
+first:108,ground:33,1,104.39,104.39,-0.0,stair_Stair02,0.52
+ground:25,first:120,1,79.92,79.92,0.0,stair_Stair05,0.2
+ground:45,first:126,1,70.91,70.91,0.0,stair_Stair06,0.26
+lower_ground:03,first:132,2,171.43,176.69,2.98,stair_Stair02 stair_Stair02,0.58
+first:114,ground:09,1,81.25,87.93,7.6,stair_Stair02,0.29
+first:128,lower_ground:09,2,140.23,224.19,37.45,stair_Stair04 stair_Stair04,0.6
+ground:24,lower_ground:05,1,108.74,115.74,6.05,stair_Stair02,0.5
+ground:21,first:108,1,92.17,98.89,6.8,stair_Stair02,0.27
+first:133,lower_ground:05,2,166.65,186.61,10.7,stair_Stair02 stair_Stair02,0.63
+ground:02,first:118,1,114.29,130.15,12.19,stair_Stair02,0.39
+ground:21,first:122,1,68.74,68.74,-0.0,stair_Stair04,0.2
+ground:27,first:110,1,103.52,109.28,5.27,stair_Stair02,0.32
+first:139,lower_ground:01,2,147.88,156.12,5.28,stair_Stair02 stair_Stair02,0.63
+ground:11,lower_ground:05,1,79.32,79.32,0.0,stair_Stair03,0.22
+lower_ground:03,ground:15,1,83.46,83.46,-0.0,stair_Stair03,0.11
+first:139,ground:21,1,102.75,125.9,18.39,stair_Stair05,0.46
+lower_ground:04,first:109,2,127.24,127.24,0.0,stair_Stair03 stair_Stair03,0.2
+first:105,ground:31,1,93.9,120.89,22.33,stair_Stair06,0.29
+first:130,ground:18,1,104.22,112.12,7.04,stair_Stair05,0.35
+lower_ground:03,first:117,2,126.53,126.53,0.0,stair_Stair03 stair_Stair03,0.26
+first:118,lower_ground:07,2,128.36,128.36,0.0,stair_Stair04 stair_Stair04,0.52
+ground:45,first:110,1,122.85,122.85,0.0,stair_Stair06,0.56
+first:117,ground:15,1,90.95,98.77,7.92,stair_Stair04,0.36
+ground:04,first:127,1,104.87,107.02,2.01,stair_Stair06,0.43
+first:107A,ground:38,1,97.42,106.81,8.79,stair_Stair01,0.27
+lower_ground:03,first:109,2,119.18,119.18,0.0,stair_Stair03 stair_Stair03,0.2
+ground:07,first:121,1,98.66,102.85,4.07,stair_Stair05,0.3
+first:131,ground:39,1,61.27,61.27,0.0,stair_Stair06,0.13
+ground:31,lower_ground:03,1,134.38,135.86,1.09,stair_Stair03,0.55
+first:130,ground:44,1,59.39,59.39,0.0,stair_Stair06,0.09
+first:129,lower_ground:03,2,171.31,191.01,10.32,stair_Stair02 stair_Stair02,0.71
+first:104,lower_ground:09,2,163.52,167.73,2.51,stair_Stair04 stair_Stair04,0.7
+ground:44,first:124,1,82.06,82.06,0.0,stair_Stair06,0.35
+ground:18,first:118,1,83.65,83.65,-0.0,stair_Stair04,0.17
+first:121,ground:01,1,120.5,133.73,9.89,stair_Stair05,0.46
+lower_ground:01,ground:28,1,100.92,100.92,-0.0,stair_Stair02,0.17
+lower_ground:04,ground:39,1,134.68,134.68,-0.0,stair_Stair03,0.22
+ground:31,first:135,1,66.51,66.51,0.0,stair_Stair06,0.26
+first:116,ground:39,1,107.96,122.59,11.93,stair_Stair06,0.39
+ground:42,first:134,1,71.55,71.55,0.0,stair_Stair06,0.28
+first:106,ground:09,1,76.47,76.47,0.0,stair_Stair02,0.29
+first:139,ground:36,1,64.14,64.14,0.0,stair_Stair01,0.13
+first:121,ground:34,1,103.92,120.03,13.42,stair_Stair06,0.41
+first:125,ground:42,1,82.74,107.26,22.86,stair_Stair06,0.19
+ground:19,first:131,1,108.0,110.25,2.04,stair_Stair05,0.5
+ground:05,lower_ground:04,1,106.4,111.78,4.81,stair_Stair03,0.4
+first:107,lower_ground:06,2,130.95,130.95,0.0,stair_Stair02 stair_Stair02,0.61
+first:107D,ground:29,1,115.3,115.3,-0.0,stair_Stair02,0.38
+ground:37,first:105,1,83.71,83.71,-0.0,stair_Stair01,0.25
+ground:26,first:107A,1,99.81,104.87,4.83,stair_Stair02,0.36
+ground:45,first:107B,1,110.93,110.93,0.0,stair_Stair06,0.48
+first:130,ground:29,1,69.01,69.01,-0.0,stair_Stair06,0.13
+ground:12,first:107B,1,95.39,102.82,7.22,stair_Stair02,0.2
+first:119,ground:25,1,86.0,92.15,6.67,stair_Stair05,0.21
+first:132,ground:02,1,75.37,82.72,8.89,stair_Stair01,0.17
+first:116,ground:04,1,103.62,120.45,13.97,stair_Stair02,0.36
+ground:14,first:112,1,74.15,74.15,-0.0,stair_Stair03,0.13
+lower_ground:10,ground:03,1,122.08,122.08,-0.0,stair_Stair04,0.25
+lower_ground:05,ground:08,1,83.94,93.31,10.05,stair_Stair02,0.1
+ground:21,first:133,1,101.29,115.17,12.05,stair_Stair05,0.49
+ground:34,first:103,1,80.81,90.38,10.59,stair_Stair01,0.22
+ground:14,first:110,1,77.03,77.03,0.0,stair_Stair03,0.17
+ground:11,first:112,1,62.31,62.31,-0.0,stair_Stair03,0.06
+first:109,ground:23,1,93.67,93.67,0.0,stair_Stair02,0.35
+ground:12,first:106,1,92.37,99.79,7.44,stair_Stair02,0.2
+first:133,ground:22,1,97.33,98.9,1.59,stair_Stair05,0.34
+ground:10,first:106,1,80.73,103.07,21.68,stair_Stair02,0.18
+lower_ground:04,first:119,2,162.55,162.55,0.0,stair_Stair03 stair_Stair03,0.36
+ground:41,first:137,1,77.6,77.6,0.0,stair_Stair01,0.22
+first:108,lower_ground:07,2,144.35,144.35,0.0,stair_Stair02 stair_Stair02,0.67
+first:107A,ground:27,1,100.99,100.99,-0.0,stair_Stair02,0.34
+ground:44,first:133,1,59.74,59.74,-0.0,stair_Stair06,0.2
+ground:38,first:113,1,108.18,113.68,4.84,stair_Stair02,0.45
+ground:34,first:134,1,69.98,70.51,0.75,stair_Stair01,0.22
+ground:02,first:135,1,66.49,66.49,0.0,stair_Stair01,0.18
+ground:20,first:111,1,94.81,96.29,1.53,stair_Stair03,0.23
+first:122,ground:16,1,73.92,75.69,2.33,stair_Stair04,0.21
+ground:43,first:128,1,74.79,74.79,0.0,stair_Stair06,0.23
+ground:40,first:124,1,90.6,113.77,20.37,stair_Stair06,0.33
+lower_ground:02,ground:32,1,129.48,136.44,5.1,stair_Stair02,0.32
+first:126,ground:14,1,92.43,92.43,0.0,stair_Stair05,0.36
+ground:04,lower_ground:03,1,100.52,102.0,1.45,stair_Stair03,0.36
+first:120,ground:41,1,112.5,121.53,7.43,stair_Stair06,0.41
+ground:41,first:114,1,120.17,131.83,8.85,stair_Stair06,0.52
+first:117,ground:16,1,85.9,103.83,17.27,stair_Stair04,0.26
+ground:09,lower_ground:02,1,75.86,86.22,12.02,stair_Stair03,0.22
+ground:24,first:108,1,83.19,88.12,5.6,stair_Stair02,0.21
+first:115,ground:14,1,91.28,91.28,0.0,stair_Stair04,0.35
+ground:36,lower_ground:01,1,102.55,102.55,0.0,stair_Stair02,0.41
+lower_ground:10,first:139,2,156.63,156.63,0.0,stair_Stair04 stair_Stair04,0.54
+first:129,ground:34,1,69.11,69.11,0.0,stair_Stair06,0.17
+first:105,ground:26,1,102.28,102.28,-0.0,stair_Stair02,0.34
+lower_ground:04,ground:02,1,123.7,123.7,-0.0,stair_Stair03,0.22
+first:139,ground:43,1,67.88,74.36,8.71,stair_Stair06,0.15
+ground:24,first:129,1,77.59,77.59,0.0,stair_Stair05,0.31
+ground:09,lower_ground:07,1,107.81,109.57,1.6,stair_Stair03,0.5
+ground:12,first:107D,1,95.39,102.82,7.22,stair_Stair02,0.2
+ground:40,first:106,1,96.43,96.43,-0.0,stair_Stair01,0.37
+first:129,ground:29,1,71.42,71.42,0.0,stair_Stair06,0.15
+ground:11,lower_ground:02,1,67.84,67.84,0.0,stair_Stair03,0.13
+ground:28,first:114,1,96.62,125.36,22.92,stair_Stair05,0.33
+first:106,lower_ground:01,2,118.88,118.88,0.0,stair_Stair02 stair_Stair02,0.5
+ground:38,lower_ground:05,1,121.91,121.91,0.0,stair_Stair02,0.53
+first:111,ground:40,1,125.67,129.06,2.62,stair_Stair02,0.48
+ground:18,first:129,1,95.33,109.89,13.25,stair_Stair05,0.33
+ground:31,first:107D,1,111.01,111.01,0.0,stair_Stair06,0.52
+first:126,ground:09,1,100.41,100.95,0.54,stair_Stair02,0.36
+first:125,ground:31,1,73.82,98.34,24.94,stair_Stair06,0.14
+ground:42,first:109,1,111.99,124.07,9.73,stair_Stair02,0.4
+ground:03,first:108,1,79.51,112.51,29.32,stair_Stair02,0.15
+first:124,ground:18,1,76.03,76.03,0.0,stair_Stair05,0.26
+ground:42,first:119,1,116.75,116.75,-0.0,stair_Stair06,0.4
+first:110,ground:11,1,65.19,65.19,0.0,stair_Stair03,0.2
+lower_ground:06,ground:21,1,98.06,112.11,12.53,stair_Stair04,0.12
+ground:21,first:109,1,93.5,93.5,0.0,stair_Stair04,0.25
+ground:27,lower_ground:09,1,97.33,145.3,33.02,stair_Stair04,0.49
+ground:06,first:129,1,100.52,114.88,12.5,stair_Stair06,0.37
+ground:34,first:105,1,92.2,101.77,9.41,stair_Stair01,0.32
+ground:29,first:106,1,104.09,104.09,-0.0,stair_Stair06,0.4
+ground:09,first:134,1,103.47,103.47,-0.0,stair_Stair02,0.48
+first:107,ground:16,1,90.36,90.36,-0.0,stair_Stair02,0.37
+ground:26,first:113,1,98.86,98.86,0.0,stair_Stair05,0.42
+first:124,ground:40,1,90.6,99.99,9.39,stair_Stair06,0.28
+ground:43,first:138,1,61.93,61.93,0.0,stair_Stair06,0.25
+ground:33,first:138,1,59.68,59.68,-0.0,stair_Stair06,0.17
+ground:43,first:139,1,67.88,67.88,0.0,stair_Stair06,0.19
+first:134,ground:29,1,72.82,90.4,19.44,stair_Stair06,0.15
+first:107A,ground:14,1,85.68,85.68,-0.0,stair_Stair02,0.36
+ground:08,lower_ground:04,1,86.66,98.24,11.79,stair_Stair03,0.2
+ground:01,first:136,1,69.93,69.93,-0.0,stair_Stair01,0.16
+lower_ground:02,first:112,2,112.15,112.15,0.0,stair_Stair03 stair_Stair03,0.15
+first:119,ground:41,1,118.58,127.61,7.07,stair_Stair06,0.42
+first:112,ground:28,1,114.47,114.47,-0.0,stair_Stair03,0.45
+first:107D,ground:04,1,90.06,90.06,-0.0,stair_Stair02,0.26
+first:133,ground:22,1,97.33,98.9,1.59,stair_Stair05,0.37
+lower_ground:06,ground:35,1,126.89,142.47,10.93,stair_Stair02,0.22
+ground:39,first:125,1,80.46,99.33,19.0,stair_Stair06,0.31
+first:121,lower_ground:09,2,111.63,111.63,0.0,stair_Stair04 stair_Stair04,0.48
+lower_ground:10,first:102,2,177.2,177.2,-0.0,stair_Stair04 stair_Stair04,0.64
+first:103,ground:26,1,101.51,110.04,7.75,stair_Stair06,0.34
+first:121,ground:42,1,104.97,121.08,13.31,stair_Stair06,0.35
+ground:21,lower_ground:07,1,81.1,81.1,0.0,stair_Stair04,0.22
+ground:42,first:107,1,100.96,107.53,6.11,stair_Stair01,0.39
+ground:32,first:112,1,130.92,137.12,4.52,stair_Stair03,0.6
+ground:03,first:118,1,104.56,134.32,22.15,stair_Stair02,0.35
+ground:43,first:131,1,61.88,61.88,0.0,stair_Stair06,0.22
+first:105,ground:13,1,85.12,85.12,-0.0,stair_Stair02,0.34
+lower_ground:06,ground:05,1,101.02,116.59,13.36,stair_Stair02,0.13
+lower_ground:02,ground:24,1,105.86,109.89,3.67,stair_Stair02,0.18
+ground:05,first:128,1,104.68,112.47,6.92,stair_Stair06,0.42
+ground:14,lower_ground:04,1,84.51,84.51,0.0,stair_Stair03,0.2
+ground:10,first:101,1,105.78,128.12,17.44,stair_Stair02,0.36
+first:128,ground:03,1,97.69,97.69,-0.0,stair_Stair06,0.36
+ground:35,first:126,1,82.13,94.1,12.73,stair_Stair06,0.3
+first:106,lower_ground:07,2,157.27,157.27,0.0,stair_Stair02 stair_Stair02,0.66
+first:107,ground:22,1,92.65,93.62,1.04,stair_Stair05,0.33
+lower_ground:10,first:107A,2,153.01,153.01,0.0,stair_Stair04 stair_Stair04,0.44
+ground:09,first:114,1,81.25,81.25,-0.0,stair_Stair02,0.2
+lower_ground:04,ground:09,1,80.68,80.68,-0.0,stair_Stair03,0.09
+first:112,lower_ground:09,2,152.84,152.84,0.0,stair_Stair03 stair_Stair03,0.61
+lower_ground:07,ground:17,1,95.53,95.53,0.0,stair_Stair04,0.12
+first:112,lower_ground:01,2,125.29,125.29,0.0,stair_Stair03 stair_Stair03,0.54
+first:109,ground:35,1,103.0,103.0,-0.0,stair_Stair02,0.4
+ground:39,first:107B,1,106.78,106.78,0.0,stair_Stair01,0.43
+lower_ground:01,ground:08,1,66.03,66.03,0.0,stair_Stair02,0.09
+first:112,ground:06,1,93.89,93.89,-0.0,stair_Stair03,0.25
+first:106,ground:19,1,115.1,116.34,1.06,stair_Stair04,0.47
+lower_ground:07,first:121,2,120.32,120.32,0.0,stair_Stair04 stair_Stair04,0.19
+ground:19,first:123,1,70.77,70.77,0.0,stair_Stair04,0.14
+ground:42,first:134,1,71.55,71.55,0.0,stair_Stair06,0.29
+first:129,ground:12,1,121.32,136.45,11.08,stair_Stair05,0.51
+first:108,ground:05,1,71.93,71.93,0.0,stair_Stair02,0.22
+ground:11,first:123,1,98.56,103.4,4.68,stair_Stair05,0.26
+first:102,ground:10,1,102.45,128.94,20.54,stair_Stair02,0.34
+first:101,ground:08,1,96.36,119.05,19.06,stair_Stair02,0.25
+first:114,ground:04,1,91.82,115.83,20.73,stair_Stair02,0.31
+first:107,ground:26,1,92.91,92.91,0.0,stair_Stair02,0.31
+ground:28,first:110,1,106.26,138.87,23.48,stair_Stair02,0.4
+first:107B,ground:27,1,106.49,106.49,0.0,stair_Stair02,0.35
+first:132,ground:09,1,108.77,118.98,8.58,stair_Stair02,0.47
+first:127,ground:05,1,106.32,106.32,-0.0,stair_Stair06,0.53
+lower_ground:04,first:120,2,156.47,156.47,0.0,stair_Stair03 stair_Stair03,0.37
+first:117,lower_ground:06,2,144.78,144.78,0.0,stair_Stair03 stair_Stair03,0.7
+first:125,ground:09,1,97.92,98.46,0.56,stair_Stair02,0.35
+first:123,lower_ground:04,2,158.07,194.16,18.59,stair_Stair03 stair_Stair03,0.68
+first:138,ground:25,1,76.59,76.59,-0.0,stair_Stair06,0.23
+lower_ground:07,first:137,2,173.7,184.41,5.81,stair_Stair02 stair_Stair02,0.6
+first:119,ground:32,1,109.26,118.29,7.63,stair_Stair06,0.35
+lower_ground:05,first:131,2,171.19,193.51,11.53,stair_Stair02 stair_Stair02,0.61
+ground:09,first:124,1,90.58,90.58,-0.0,stair_Stair02,0.25
+first:123,ground:29,1,80.23,80.23,-0.0,stair_Stair05,0.23
+ground:33,first:132,1,61.73,61.73,0.0,stair_Stair06,0.2
+ground:27,first:109,1,95.74,103.99,7.94,stair_Stair02,0.28
+first:115,lower_ground:10,2,114.56,114.56,0.0,stair_Stair04 stair_Stair04,0.42
+lower_ground:05,first:105,2,136.79,159.1,14.03,stair_Stair02 stair_Stair02,0.25
+ground:30,first:127,1,70.12,70.12,0.0,stair_Stair06,0.24
+ground:07,first:124,1,90.62,94.52,4.12,stair_Stair05,0.29
+ground:26,lower_ground:03,1,112.83,144.47,21.9,stair_Stair03,0.41
+ground:42,first:118,1,114.49,114.49,-0.0,stair_Stair06,0.46
+ground:17,first:102,1,112.78,134.25,15.99,stair_Stair02,0.48
+ground:08,first:131,1,105.72,105.72,-0.0,stair_Stair02,0.51
+ground:13,first:104,1,86.85,86.85,0.0,stair_Stair02,0.27
+first:105,ground:36,1,84.36,107.83,21.77,stair_Stair01,0.23
+ground:41,first:107,1,102.79,102.79,0.0,stair_Stair01,0.35
+first:121,ground:24,1,66.32,79.56,16.63,stair_Stair05,0.15
+first:121,ground:16,1,70.5,70.5,0.0,stair_Stair04,0.16
+first:103,ground:16,1,107.26,136.61,21.49,stair_Stair02,0.37
+first:116,ground:35,1,112.45,127.08,11.51,stair_Stair06,0.49
+first:107,ground:20,1,100.55,100.99,0.43,stair_Stair04,0.42
+ground:08,first:130,1,112.38,112.38,-0.0,stair_Stair02,0.54
+first:111,ground:30,1,126.1,126.55,0.36,stair_Stair02,0.49
+ground:04,lower_ground:02,1,96.79,96.79,0.0,stair_Stair02,0.33
+lower_ground:04,ground:17,1,87.42,87.42,-0.0,stair_Stair03,0.11
+ground:32,lower_ground:09,1,120.68,161.56,25.3,stair_Stair04,0.59
+ground:32,first:111,1,125.5,130.08,3.52,stair_Stair02,0.59
+ground:24,first:135,1,96.15,100.48,4.32,stair_Stair06,0.42
+first:128,ground:35,1,78.68,78.68,-0.0,stair_Stair06,0.23
+first:103,ground:01,1,82.52,82.52,0.0,stair_Stair01,0.2
+ground:45,first:107,1,98.53,98.53,0.0,stair_Stair06,0.39
+first:134,lower_ground:03,2,166.13,174.37,4.72,stair_Stair02 stair_Stair02,0.64
+ground:28,first:117,1,96.63,125.36,22.92,stair_Stair05,0.34
+first:116,ground:08,1,87.9,103.33,14.93,stair_Stair02,0.32
+ground:12,first:120,1,100.22,103.81,3.46,stair_Stair04,0.24
+ground:40,first:135,1,70.64,70.64,0.0,stair_Stair01,0.22
+lower_ground:10,first:124,2,120.31,120.31,-0.0,stair_Stair04 stair_Stair04,0.28
+ground:27,first:125,1,76.42,76.42,-0.0,stair_Stair05,0.3
+ground:02,first:107D,1,105.18,109.4,3.85,stair_Stair02,0.33
+first:107A,ground:22,1,99.55,100.52,0.97,stair_Stair05,0.38
+ground:11,first:115,1,86.25,86.25,0.0,stair_Stair03,0.21
+ground:17,first:122,1,83.17,115.75,28.15,stair_Stair04,0.19
+first:133,ground:34,1,67.05,67.05,-0.0,stair_Stair06,0.16
+first:132,ground:42,1,65.65,65.65,0.0,stair_Stair06,0.17
+first:110,ground:44,1,121.51,135.52,10.34,stair_Stair02,0.5
+ground:22,first:125,1,69.92,69.92,0.0,stair_Stair05,0.21
+ground:19,first:114,1,80.34,80.34,0.0,stair_Stair04,0.18
+lower_ground:09,ground:25,1,94.54,94.54,-0.0,stair_Stair04,0.13
+first:128,ground:23,1,74.5,105.68,29.51,stair_Stair05,0.17
+ground:09,first:122,1,95.77,97.3,1.57,stair_Stair05,0.26
+first:136,ground:42,1,72.27,72.27,0.0,stair_Stair01,0.18

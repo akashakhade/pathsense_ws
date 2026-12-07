@@ -125,17 +125,43 @@ Connect the phone to the same Wi-Fi or hotspot as the laptop, then open the addr
                                    └── (priority: phone > keyboard > Nav2)
 ```
 
+## Floor-plan navigation experiments
+
+The package also contains the evaluation code for the research paper: navigation from the
+floor plan (no mapping run), route graphs generated from the plan, risk-aware routing,
+plan + SLAM map fusion, and multi-floor routing over stair edges. See
+[`src/pathsense_description/EXPERIMENTS.md`](src/pathsense_description/EXPERIMENTS.md).
+
+```bash
+# navigate on the floor plan from the first second (AMCL on the plan prior)
+ros2 launch pathsense_description nav_experiment.launch.py mode:=prior \
+  prior_map:=$HOME/pathsense_ws/install/pathsense_description/share/pathsense_description/maps/ground_prior.yaml
+ros2 run pathsense_description graph_navigator.py --localizer amcl \
+  --graph $HOME/pathsense_ws/install/pathsense_description/share/pathsense_description/config/auto/ground_graph.yaml
+```
+
+<p align="center">
+  <img src="src/pathsense_description/docs/graph_ground.png" width="96%" alt="Hand-drawn vs generated route graph, ground floor"/>
+</p>
+<p align="center"><i>Ground floor: hand-drawn route graph (left) and the graph generated from the floor plan
+(right), with room nodes (red), stair handover points (purple) and the lobby (green).</i></p>
+
 ## Package layout
 
 ```
 src/pathsense_description/
-├── urdf/      robot model (pathsense.urdf.xacro, macros, materials, Gazebo plugins)
-├── worlds/    Gazebo worlds (3 college floors + stair test)
-├── config/    route graphs, Nav2 / SLAM / twist_mux parameters, bridge, behaviour tree
-├── launch/    display, gazebo, slam_nav, phone_remote
-├── scripts/   graph_navigator, arm teleop, phone server, URDF colour helper
-├── rviz/      RViz configurations
-└── web/       phone remote web page
+├── urdf/            robot model (pathsense.urdf.xacro, macros, materials, Gazebo plugins)
+├── worlds/          Gazebo worlds (3 college floors + stair test)
+├── config/          route graphs, Nav2 / SLAM / twist_mux parameters, bridge, behaviour tree
+│   └── auto/        route graphs generated from the floor plans + building (multi-floor) file
+├── maps/            plan-prior and ground-truth maps of each floor
+├── launch/          display, gazebo, slam_nav, nav_experiment, phone_remote
+├── scripts/         graph_navigator, map fusion, benchmark, experiment tools, arm teleop, phone server
+├── pathsense_core/  ROS-free mapping / routing / evaluation library
+├── results/         offline experiment results
+├── test/            unit tests (python3 -m pytest test/)
+├── rviz/            RViz configurations
+└── web/             phone remote web page
 ```
 
 ## Notes

@@ -37,7 +37,8 @@ def generate_launch_description():
     gz_sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(PathJoinSubstitution(
             [get_package_share_directory('ros_gz_sim'), 'launch', 'gz_sim.launch.py'])),
-        launch_arguments={'gz_args': ['-r -v 3 ', world], 'on_exit_shutdown': 'true'}.items())
+        launch_arguments={'gz_args': ['-r -v 3 ', LaunchConfiguration('gz_flags'), ' ', world],
+                          'on_exit_shutdown': 'true'}.items())
 
     robot_state_publisher = Node(
         package='robot_state_publisher', executable='robot_state_publisher', output='screen',
@@ -62,6 +63,9 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('world', default_value=os.path.join(pkg, 'worlds', 'stair_test.sdf')),
         DeclareLaunchArgument('rviz', default_value='true'),
+        DeclareLaunchArgument('gz_flags', default_value='',
+                              description="extra 'gz sim' flags, e.g. '-s --headless-rendering' for no GUI "
+                                          '(used by run_experiments.sh)'),
         DeclareLaunchArgument('use_tof', default_value='true',
                               description='Simulate the 6 ToF edge sensors (set false on slow laptops)'),
         DeclareLaunchArgument('x', default_value='0.0'),

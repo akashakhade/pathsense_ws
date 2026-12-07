@@ -3,3 +3,7 @@ install/
 log/
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# generated experiment worlds (re-create with make_variants.py)
+src/pathsense_description/results/**/worlds/

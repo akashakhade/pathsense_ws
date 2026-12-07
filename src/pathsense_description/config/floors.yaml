@@ -1,0 +1,34 @@
+# Floors of the PathSense campus building, bottom to top.
+# Paths are relative to the package root (src/pathsense_description or the installed share dir).
+#   world       Gazebo world of the floor (map frame = world frame, robot spawns at the lobby, 0 0 0)
+#   hand_graph  hand-drawn route graph (room nodes give the room label positions)
+#   prior_map   plan prior: walls / pillars / stairs only           (make_maps.py)
+#   gt_map      ground truth: everything with a collision shape   (make_maps.py)
+#   auto_graph  route graph generated from the prior map           (build_graphs.py)
+floors:
+  - name: lower_ground
+    world: worlds/college_lower_ground_floor.sdf
+    hand_graph: config/college_lower_ground_graph.yaml
+    prior_map: maps/lower_ground_prior.yaml
+    gt_map: maps/lower_ground_gt.yaml
+    auto_graph: config/auto/lower_ground_graph.yaml
+  - name: ground
+    world: worlds/college_ground_floor.sdf
+    hand_graph: config/college_ground_graph.yaml
+    prior_map: maps/ground_prior.yaml
+    gt_map: maps/ground_gt.yaml
+    auto_graph: config/auto/ground_graph.yaml
+  - name: first
+    world: worlds/college_first_floor.sdf
+    hand_graph: config/college_graph.yaml
+    prior_map: maps/first_prior.yaml
+    gt_map: maps/first_gt.yaml
+    auto_graph: config/auto/first_graph.yaml
+
+# Multi-floor routing: a stair edge costs this many "equivalent metres" (a slow climb in
+# stair mode) plus lambda * stair_risk when risk-aware routing is on.
+stair_cost_m: 40.0
+stair_risk: 10.0
+
+# Robot / planning constants shared by the scripts
+robot_clearance: 0.30     # m, skeleton pixels and connectivity checks need this much room
