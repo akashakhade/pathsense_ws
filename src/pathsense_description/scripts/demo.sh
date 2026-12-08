@@ -7,6 +7,7 @@
 #   ros2 run pathsense_description demo.sh ground prior --gui       # also open the Gazebo window
 #   ros2 run pathsense_description demo.sh ground prior --cameras   # simulate the two cameras
 #   ros2 run pathsense_description demo.sh ground prior --no-rviz   # no RViz (slowest laptops)
+#   ros2 run pathsense_description demo.sh ground prior --phone     # phone remote: live camera + controls
 #
 # Floors: ground | first | lower_ground.  Modes: prior (default) | slam.
 # Then type a room number at the prompt (e.g. 17), "tour", "lobby", "list" or "quit".
@@ -21,14 +22,16 @@ MODE=prior
 GUI=false
 CAMERAS=false
 RVIZ=true
+PHONE=false
 POS=()
 for a in "$@"; do
   case $a in
     --gui) GUI=true ;;
     --cameras) CAMERAS=true ;;
     --no-rviz) RVIZ=false ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
-    -*) echo "unknown option $a (use --gui, --cameras, --no-rviz)"; exit 1 ;;
+    --phone) PHONE=true; CAMERAS=true ;;   # the phone shows the robot's camera, so render it
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+    -*) echo "unknown option $a (use --gui, --cameras, --no-rviz, --phone)"; exit 1 ;;
     *) POS+=("$a") ;;
   esac
 done
@@ -71,9 +74,10 @@ fail() { echo -e "\033[1;31m[demo] $*\033[0m"; }
 # ---------------------------------------------------------------- cleanup
 # Patterns match the executables only (not shells or editors that mention them).
 PATTERNS=('^gz sim' '^ruby .*gz_tools_vendor' '^/bin/sh -c ruby .*gz sim'
-          '^/opt/ros/jazzy/lib/(nav2_|ros_gz|robot_state_publisher|slam_toolbox|twist_mux|rviz2)'
+          '^/opt/ros/jazzy/lib/(nav2_|ros_gz|robot_state_publisher|slam_toolbox|twist_mux|rviz2|web_video_server)'
+          'lib/rosbridge_server/rosbridge_websocket'
           '^/usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch pathsense_description'
-          'pathsense_description/(graph_navigator|map_fusion_node|benchmark_runner)\.py')
+          'pathsense_description/(graph_navigator|map_fusion_node|benchmark_runner|phone_server)\.py')
 
 stop_stack() {
   for p in "${PATTERNS[@]}"; do pkill -INT -f "$p" 2>/dev/null; done
@@ -110,7 +114,16 @@ wait_for() {   # wait_for <seconds> <description> <command...>
   return 1
 }
 
-say "floor=$FLOOR  mode=$MODE  gazebo window=$GUI  cameras=$CAMERAS  rviz=$RVIZ"
+say "floor=$FLOOR  mode=$MODE  gazebo window=$GUI  cameras=$CAMERAS  rviz=$RVIZ  phone=$PHONE"
+if [ $PHONE = true ]; then
+  for p in rosbridge_server web_video_server; do
+    if ! ros2 pkg prefix $p >/dev/null 2>&1; then
+      fail "the phone remote needs $p. Install it once (with internet), then start the demo again:"
+      echo "    sudo apt install ros-jazzy-rosbridge-server ros-jazzy-web-video-server"
+      exit 1
+    fi
+  done
+fi
 say "stopping anything left over from an earlier run ..."
 stop_stack
 trap finish EXIT INT TERM
@@ -139,6 +152,19 @@ if ! wait_for 120 "Nav2 to become active" ready; then
   grep -E "ERROR|FATAL" "$LOG/nav.log" | tail -10; exit 1
 fi
 say "    navigation is ready"
+
+# ---------------------------------------------------------------- phone remote (optional)
+if [ $PHONE = true ]; then
+  ros2 launch pathsense_description phone_remote.launch.py > "$LOG/phone.log" 2>&1 &
+  if wait_for 30 "the phone remote" grep -q "phone remote is running" "$LOG/phone.log"; then
+    IPS=$(hostname -I 2>/dev/null | tr ' ' '\n' | grep -E '^[0-9]+\.' | grep -v '^127\.' | grep -v '^172\.17\.')
+    say "    phone remote is ready. On your phone (same Wi-Fi or hotspot as this laptop) open:"
+    for ip in ${IPS:-<laptop-ip>}; do echo -e "        \033[1;32mhttp://$ip:8000\033[0m"; done
+  else
+    tail -5 "$LOG/phone.log"
+    fail "the phone remote did not start; the demo continues without it"
+  fi
+fi
 
 # ---------------------------------------------------------------- 3. navigator
 say "3/3 starting the route-graph navigator"

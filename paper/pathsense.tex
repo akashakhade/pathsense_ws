@@ -1,0 +1,428 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{url}
+
+\makeatletter
+\newcommand{\linebreakand}{%
+  \end{@IEEEauthorhalign}
+  \hfill\mbox{}\par
+  \mbox{}\hfill\begin{@IEEEauthorhalign}
+}
+\makeatother
+
+\begin{document}
+
+\title{Floor-Plan-Driven Hybrid Metric--Topological Navigation with Risk-Aware Routing for Multi-Floor Indoor Service Robots}
+
+\author{\IEEEauthorblockN{Akash Sandeep Akhade}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\
+\textit{Bharati Vidyapeeth's College} \\
+\textit{of Engineering, Lavale} \\
+Pune, India}
+\and
+\IEEEauthorblockN{Kundan Bhatkar}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\
+\textit{Bharati Vidyapeeth's College} \\
+\textit{of Engineering, Lavale} \\
+Pune, India}
+\linebreakand
+\IEEEauthorblockN{Pranav Kulkarni}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\
+\textit{Bharati Vidyapeeth's College} \\
+\textit{of Engineering, Lavale} \\
+Pune, India}
+\and
+\IEEEauthorblockN{Onkar Pawar}
+\IEEEauthorblockA{\textit{Dept. of Computer Engineering} \\
+\textit{Bharati Vidyapeeth's College} \\
+\textit{of Engineering, Lavale} \\
+Pune, India}
+}
+
+\maketitle
+
+\begin{abstract}
+Service robots that work inside large buildings usually start with a mapping run: the robot
+is driven through every corridor while a SLAM system builds a map, and only then can it be
+given tasks. Yet almost every building already has a floor plan. This paper presents
+PathSense, a navigation framework that turns a floor plan into a metric occupancy grid and a
+topological route graph, plans risk-aware routes on that graph, links floors through
+stairwell edges, and executes the routes with a standard local planner while the robot
+localises on the plan. The risk of a corridor (obstacle proximity, passage width and clutter
+density) is integrated along each edge, so the risk-weighted cost never falls below the
+geometric length and A* stays optimal with a Euclidean heuristic. The framework is
+implemented in ROS~2 with Nav2 and evaluated in Gazebo on three floors of a real college
+campus modelled from its floor plans. The automatically generated graphs connect every
+room on every floor and contain 1--14 independent loops, against at most one loop in
+hand-drawn graphs; with them, 100\,\% of the routes cut by a blocked corridor are recovered
+by graph replanning (96\,\% with the hand-drawn graphs). Planning on the graph expands about
+780 times fewer nodes and runs about 900 times faster than A* on the 5\,cm grid. Choosing the
+stairwell on the combined building graph shortens 48\,\% of cross-floor missions, by
+5.4\,\% on average. In closed-loop Gazebo runs the robot reached all 16 goal rooms without any mapping run,
+including 12 of 12 in worlds cluttered with boxes that are not on the plan, against 8 of 12
+for a SLAM baseline without the graph.
+\end{abstract}
+
+\begin{IEEEkeywords}
+indoor robot navigation, floor plan, metric--topological map, risk-aware path planning,
+multi-floor navigation, ROS~2, Nav2
+\end{IEEEkeywords}
+
+\section{Introduction}
+Indoor service robots such as delivery, guide and inspection robots cannot rely on GPS, so
+they depend on a map of the building. The common approach is Simultaneous Localisation and
+Mapping (SLAM)~\cite{thrun2005,macenski2021slam}: the robot explores the building and builds
+an occupancy grid while estimating its own pose. SLAM works without any prior knowledge,
+but this generality has a price. Each floor of each building must be explored before the
+first task, exploration time grows with the size of the building, and the resulting grid
+says nothing about rooms, corridors or stairwells.
+
+Architects, however, produce a floor plan for every building before it is built. A plan
+already contains the walls, doors, corridors and stairwells, and it names the rooms that
+users ask for (``go to room 17''). Earlier work has used plans or other external maps as
+priors for localisation~\cite{li2021floorplan,frosi2023osm}, and metric--topological maps
+are known to combine precise motion with fast, structured
+planning~\cite{thrun1998,kuipers2000,muravyev2023}. What is missing is a complete pipeline
+that starts from the plan, plans safe routes across several floors, and executes them on a
+real robot stack, together with an evaluation on a real building.
+
+In an earlier concept study we proposed such a pipeline only on paper. This work implements
+it and evaluates it. The contributions are:
+\begin{enumerate}
+\item A pipeline that converts a floor plan into a metric occupancy grid and a topological
+route graph built from the skeleton of the free space, with rooms, the entrance and
+stairwells attached as named nodes.
+\item A risk field combining obstacle proximity, passage width and clutter density that is
+integrated along graph edges, so that risk-aware routes remain optimal under A*.
+\item A multi-floor building graph in which floors keep their own maps and are joined by
+stair edges, so that the best stairwell is chosen for the whole mission.
+\item A ROS~2/Nav2 implementation with graph-level replanning around blocked corridors,
+evaluated in Gazebo on three floors of a real campus.
+\end{enumerate}
+
+\section{Related Work}
+\textit{SLAM-based navigation.} Probabilistic SLAM and Monte Carlo localisation
+(AMCL)~\cite{thrun2005,fox1999} are the basis of most indoor robots. In ROS~2, SLAM
+Toolbox~\cite{macenski2021slam} builds the map and Nav2~\cite{macenski2020nav2} plans and
+follows paths on a layered costmap~\cite{lu2014}. These systems plan on dense grids and
+need a map before planning can start. Visual SLAM systems such as
+ORB-SLAM~\cite{murartal2015} face the same exploration requirement.
+
+\textit{Prior maps.} OSM-SLAM~\cite{frosi2023osm} uses OpenStreetMap data as a prior for
+outdoor SLAM, and Li~\emph{et~al.}~\cite{li2021floorplan} navigate indoors with a floor
+plan as the robot's map. Occupancy grids built from mixed sources have been used for
+construction sites~\cite{xu2019}. These works use the prior for localisation; route
+structure, risk and multiple floors are not addressed together.
+
+\textit{Topological and hybrid maps.} Thrun~\cite{thrun1998} and
+Kuipers~\cite{kuipers2000} showed that a topological layer on top of a metric map gives
+compact, robust planning. Muravyev and Yakovlev~\cite{muravyev2023} compare topological
+mapping methods indoors. Skeletons (medial axes) of the free space are a common way to
+obtain corridor centre lines~\cite{katz2003,lee1994}. Learned segmentation such as
+U-Net~\cite{ronneberger2015} can extract walls from plan images and is complementary to the
+work presented here.
+
+\textit{Risk-aware planning.} Costmap inflation~\cite{lu2014} keeps paths away from
+obstacles at grid level. At route level, adding a risk term directly to the A*
+evaluation $f = g + h + R$ breaks optimality when $R$ is not part of the accumulated cost.
+We instead integrate risk into the edge cost.
+
+\section{Method}
+Fig.~\ref{fig:pipeline} summarises the pipeline: plan $\rightarrow$ occupancy grid
+$\rightarrow$ risk field and skeleton graph $\rightarrow$ building graph $\rightarrow$
+route $\rightarrow$ execution with Nav2.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/graph_ground.png}
+\caption{Ground floor of the campus. Left: hand-drawn route graph (102 nodes, one loop).
+Right: graph generated from the floor plan by the proposed method (274 nodes, 13 loops),
+with rooms (red), stairwells (purple) and the entrance (green).}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Floor plan to occupancy grid}
+The plan is rasterised into an occupancy grid $M$ with resolution $0.05$\,m:
+\begin{equation}
+M(x,y)=\begin{cases}1 & \text{wall, pillar or fixed obstacle}\\0 & \text{free}\\
+-1 & \text{unknown (outside the building)}\end{cases}
+\end{equation}
+In this study the plan geometry comes from the walls, pillars and stairwells traced from the
+campus floor-plan drawings; furniture and temporary obstacles are \emph{not} in the plan,
+exactly as on a real plan. Cells outside the building are marked unknown and treated as
+occupied. The grid is written in the Nav2 map format so that the robot can localise on it
+directly.
+
+\subsection{Risk field}
+For every free cell $p$ let $d(p)$ be the distance to the nearest occupied cell. We define
+\begin{align}
+D_{obs}(p) &= \frac{1}{d(p)+\epsilon}, \qquad
+W_{nar}(p) = \frac{1}{w(p)},\\
+C_{den}(p) &= \frac{\#\,\text{occupied cells in } B_{r_c}(p)}{\#\,\text{cells in } B_{r_c}(p)},\\
+R(p) &= \alpha D_{obs}(p) + \beta W_{nar}(p) + \gamma C_{den}(p),
+\end{align}
+where $w(p)=2\max_{q\in B_{r_w}(p)} d(q)$ is the local passage width and $B_r(p)$ is the
+disc of radius $r$ around $p$. We use $\alpha=\beta=1$, $\gamma=2$, $\epsilon=0.1$\,m,
+$r_w=0.6$\,m and $r_c=1.0$\,m, and clip $R$ at 20.
+
+Each graph edge $e$ keeps its true corridor polyline. Its cost is the risk-weighted length
+\begin{equation}
+c(e) = \int_e \bigl(1 + \lambda R(p)\bigr)\, ds \;\ge\; \mathrm{len}(e),
+\label{eq:cost}
+\end{equation}
+where $\lambda \ge 0$ trades length against safety. Because $c(e)$ is never smaller than the
+length of the edge, which is never smaller than the straight-line distance, the Euclidean
+heuristic $h(n)=\lVert n-\text{goal}\rVert$ remains admissible, and A*~\cite{hart1968}
+returns the route with minimum risk-weighted cost. $\lambda=0$ gives the shortest route.
+
+\subsection{Skeleton route graph}
+Algorithm~\ref{alg:graph} builds the topological graph $G=(V,E)$. The free space is
+smoothed by a morphological opening, skeletonised~\cite{lee1994}, and restricted to cells
+where the robot fits ($d \ge r_{min}=0.30$\,m, about the half-width of the robot).
+Skeleton pixels with three or more neighbours become junction nodes, pixels with one
+neighbour become end nodes, and each skeleton segment between two nodes becomes an edge.
+Short spurs ($<1$\,m) are pruned and chains of degree-2 nodes are merged. Finally each room
+label, the entrance and each stairwell approach point is attached to the nearest skeleton
+point that it can see in a straight line, splitting the edge there if needed.
+
+\begin{algorithm}[t]
+\caption{Floor plan to route graph}
+\label{alg:graph}
+\begin{algorithmic}[1]
+\Require occupancy grid $M$, named places $P$ (rooms, entrance, stairs), $r_{min}$
+\State $F \gets \text{opening}(M = 0)$; \; $d \gets \text{distance transform}(F)$
+\State $S \gets \text{skeleton}(F) \cap \{d \ge r_{min}\}$
+\State $V \gets$ pixels of $S$ with $\ge 3$ or $1$ neighbours (merge touching ones)
+\For{each connected segment $s$ of $S \setminus V$}
+  \State add edge between its end nodes with polyline $s$
+\EndFor
+\State prune spurs shorter than 1\,m; merge degree-2 chains
+\For{each place $q \in P$}
+  \State attach $q$ to the nearest visible point of $S$ (split edge)
+\EndFor
+\State $c(e) \gets \int_e (1+\lambda R)\,ds$ for all $e \in E$
+\State \Return $G=(V,E)$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Multi-floor building graph}
+Each floor $i$ keeps its own grid and graph $G_i=(V_i,E_i)$, because the floors of a real
+building are generally \emph{not} copies of each other (on the campus studied here the
+three floors differ substantially). A stairwell that appears on floors $i$ and $i+1$ gives
+one stair edge between its approach nodes $s_i$ and $s_{i+1}$, and the building graph is
+\begin{equation}
+G_{total} = \Bigl(\bigcup_i G_i\Bigr) \cup E_{stair}.
+\end{equation}
+A stair edge costs $c_{stair} = L_{stair} + \lambda R_{stair}$, which models the slow,
+risky climb ($L_{stair}=40$\,m, $R_{stair}=10$). A cross-floor mission is planned with one
+A* search on $G_{total}$, so the stairwell is chosen for the whole route rather than as the
+one nearest to the start. The route is then split into per-floor legs separated by
+stair-climbing hand-overs.
+
+\subsection{Execution and replanning}
+The route is executed with Nav2~\cite{macenski2020nav2}: AMCL~\cite{fox1999} localises the
+robot on the plan grid, the NavFn planner plans on an inflated costmap~\cite{lu2014}
+between route waypoints, and the Regulated Pure Pursuit controller follows the path. The
+route polyline is simplified with Douglas--Peucker~\cite{douglas1973} ($0.4$\,m tolerance,
+waypoints at most 8\,m apart) so that only the corners of the route are sent as waypoints;
+this reduced the waypoints of a 59\,m route from 30 to 13 and the planner load
+accordingly. Furniture and other obstacles that are not on the plan are seen by the LiDAR
+and handled by the local costmap. If the robot makes no progress for 45\,s, for example
+because a corridor is blocked, the navigator cancels the leg, removes that edge from the
+graph and replans from the current position (Algorithm~\ref{alg:exec}). Multi-room tasks
+are ordered by nearest neighbour followed by 2-opt~\cite{croes1958}.
+
+\begin{algorithm}[t]
+\caption{Route execution with graph replanning}
+\label{alg:exec}
+\begin{algorithmic}[1]
+\Require building graph $G$, goal room $g$
+\Loop
+  \State $n \gets$ graph node nearest to the robot pose
+  \State $\pi \gets \text{A*}(G, n, g)$; \textbf{if} no route \textbf{then} fail
+  \State send key waypoints of $\pi$ to Nav2
+  \While{Nav2 is driving}
+    \If{no progress for 45\,s} cancel; remove the current edge from $G$; \textbf{break}
+    \EndIf
+  \EndWhile
+  \If{goal reached} \Return success \EndIf
+\EndLoop
+\end{algorithmic}
+\end{algorithm}
+
+\section{Experimental Setup}
+\textit{Robot.} PathSense is a tracked service robot ($0.51\times0.39\times0.25$\,m)
+with two tracked climbing arms for stairs, a 2D LiDAR (12\,m range), a front camera, a
+downward stair camera, an IMU and six time-of-flight edge sensors
+(Fig.~\ref{fig:robot}). It is modelled in URDF and simulated in Gazebo Harmonic with ROS~2
+Jazzy. The tracks are modelled with anisotropic contact friction, which was necessary for
+the skid-steer base to turn in place, and AMCL uses an omnidirectional motion model to
+absorb the sideways slip of the tracks during turns.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.75\columnwidth]{figs/robot.png}
+\caption{The PathSense robot model with its climbing arms forward.}
+\label{fig:robot}
+\end{figure}
+
+\textit{Building.} Three floors (lower ground, ground and first) of Bharati Vidyapeeth's
+College of Engineering, Lavale, Pune were modelled from their floor-plan drawings, with
+9, 45 and 43 rooms respectively, doors, stairwells, lifts and the open courtyard. Furniture
+and test obstacles that are not in the plan were added to the simulated worlds.
+
+\textit{Baselines.} The generated graphs are compared with hand-drawn route graphs of the
+same floors, and graph planning is compared with 8-connected A* on the 5\,cm grid. All
+offline experiments run on the plan-derived grids; clearance and risk are measured on the
+ground-truth maps including furniture.
+
+\section{Results}
+
+\subsection{Graph construction}
+Table~\ref{tab:graphs} shows that the generated graphs attach every room on all three
+floors, are built in under 1.6\,s per floor, and contain many more independent loops
+(alternative routes) than the hand-drawn graphs, which are almost trees.
+
+\begin{table}[t]
+\caption{Route graphs per floor (nodes / edges / independent loops)}
+\label{tab:graphs}
+\centering
+\begin{tabular}{lrccr}
+\toprule
+Floor & Rooms & Hand-drawn & Generated & Build [s] \\
+\midrule
+Lower ground & 9  & 33 / 32 / 0   & 82 / 82 / 1    & 0.78 \\
+Ground       & 45 & 102 / 102 / 1 & 274 / 286 / 13 & 1.07 \\
+First        & 43 & 103 / 103 / 1 & 273 / 286 / 14 & 1.59 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Risk-aware routing}
+Table~\ref{tab:risk} sweeps $\lambda$ over all room-to-room routes from the entrance on the
+three floors. Because the skeleton already follows corridor centre lines, the generated
+graph gives a higher mean clearance (1.25\,m) than the hand-drawn graph (1.07\,m) even at
+$\lambda=0$. Increasing $\lambda$ changes up to 16\,\% of the routes towards wider corridors
+with a length overhead below 0.6\,\%, raising the mean clearance slightly to 1.28\,m.
+Fig.~\ref{fig:route} shows an example where the risk-aware route takes the wide courtyard
+corridor instead of the narrow wing corridor. The effect on the average is small because
+most rooms on this campus have only one reasonable approach; it matters for the routes that
+do have a choice.
+
+\begin{table}[t]
+\caption{Effect of the risk weight $\lambda$ (mean $\pm$ std over all routes; Extra = length overhead, Clear. = mean clearance)}
+\label{tab:risk}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+$\lambda$ & Changed [\%] & Length [m] & Extra [\%] & Clear. [m] \\
+\midrule
+0    & 0.0  & 41.8 $\pm$ 19.7 & 0.00 & 1.25 $\pm$ 0.22 \\
+0.5  & 9.6  & 41.9 $\pm$ 19.8 & 0.16 & 1.27 $\pm$ 0.23 \\
+1.0  & 13.7 & 42.0 $\pm$ 19.9 & 0.34 & 1.27 $\pm$ 0.24 \\
+2.0  & 16.2 & 42.1 $\pm$ 20.0 & 0.56 & 1.28 $\pm$ 0.24 \\
+Hand graph & -- & 42.3 $\pm$ 20.5 & -- & 1.07 $\pm$ 0.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{figs/fig_route_ground.png}
+\caption{Entrance to room 24 on the ground floor: shortest route ($\lambda=0$, blue) along
+the narrow west wing and risk-aware route ($\lambda=1$, red) along the wide courtyard
+corridor.}
+\label{fig:route}
+\end{figure}
+
+\subsection{Blocked corridors}
+For three random seeds, a corridor that the plan shows as open was blocked, and every
+entrance-to-room route crossing it was replanned at graph level when the robot reached the
+block (Table~\ref{tab:blocked}). Thanks to their loops, the generated graphs recovered all
+affected routes, against 96\,\% for the hand-drawn graphs, where a block on a corridor with
+no loop around it cuts the rooms behind it off. The detour is larger with the generated
+graphs because they also recover the hard cases that the hand-drawn graphs lose.
+
+\begin{table}[t]
+\caption{Recovery from a blocked corridor (3 seeds)}
+\label{tab:blocked}
+\centering
+\begin{tabular}{lccc}
+\toprule
+Graph & Affected routes & Recovered [\%] & Detour [\%] \\
+\midrule
+Generated  & 124 / 291 & 100.0 & 21.1 $\pm$ 11.4 \\
+Hand-drawn & 126 / 291 & 96.0  & 12.9 $\pm$ 7.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Planning effort and multi-floor routing}
+On 45 random room pairs, A* on the generated graph expanded $83 \pm 72$ nodes in
+$0.25 \pm 0.16$\,ms, while 8-connected A* on the 5\,cm grid expanded
+$64{,}457 \pm 60{,}311$ cells in $228 \pm 226$\,ms, i.e.\ about 780 times fewer expansions
+and 900 times less time. Graph routes are $16.7 \pm 8.9$\,\% longer than the grid optimum
+because they follow corridor centre lines instead of the shortest line along the inflated
+walls, which is the safer behaviour for a robot that shares corridors with people.
+
+On the three-floor building graph with 9 stair edges, 300 random cross-floor missions were
+planned in $0.31 \pm 0.14$\,ms each. In 48.3\,\% of the missions the stairwell chosen on
+the combined graph differs from the stairwell nearest to the start, and the route is
+shorter by $5.4 \pm 8.0$\,\% on average.
+
+\subsection{Closed-loop navigation}
+\input{closed_loop.tex}
+
+\section{Discussion and Limitations}
+The plan prior removes the mapping run: the robot localised on the plan and completed its
+first tasks directly. Three limitations should be noted. First, the plan geometry in this
+study was traced from the drawings, so it is metrically clean; real plans have scale and
+drawing errors and missing doors, and an alignment between the plan and live SLAM, which is
+implemented but not yet evaluated, is needed for them. Second, room labels were placed by
+hand; reading them from the plan image (OCR) and segmenting walls with a learned
+model~\cite{ronneberger2015} would make the pipeline fully automatic. Third, multi-floor
+results are at route level: the stair approach poses are real and reachable on every
+floor, but stair climbing itself was not simulated across floors.
+
+\section{Conclusion}
+We presented PathSense, a framework that lets an indoor robot navigate a multi-floor
+building from its floor plan instead of a prior mapping run. A skeleton-based graph gives
+routes along corridor centre lines with many alternative loops, a risk field integrated into
+the edge cost keeps risk-aware routes optimal, and a building graph chooses the best
+stairwell for each mission. On three floors of a real campus, planning on the graph is
+almost three orders of magnitude cheaper than grid planning, all blocked-corridor routes
+were recovered, and the robot completed long first tasks in simulation. Future work covers
+plan images with real drawing errors, automatic room labelling, experiments on the physical
+robot and stair climbing between floors.
+
+\begin{thebibliography}{00}
+\bibitem{thrun2005} S. Thrun, W. Burgard, and D. Fox, \emph{Probabilistic Robotics}. Cambridge, MA, USA: MIT Press, 2005.
+\bibitem{macenski2021slam} S. Macenski and I. Jambrecic, ``SLAM Toolbox: SLAM for the dynamic world,'' \emph{J. Open Source Softw.}, vol. 6, no. 61, p. 2783, 2021.
+\bibitem{li2021floorplan} J. Li \emph{et al.}, ``Cognitive navigation for indoor environment using floorplan,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2021.
+\bibitem{frosi2023osm} M. Frosi, V. Gobbi, and M. Matteucci, ``OSM-SLAM: Aiding SLAM with OpenStreetMaps priors,'' \emph{Front. Robot. AI}, vol. 10, art. 1064934, 2023.
+\bibitem{thrun1998} S. Thrun, ``Learning metric-topological maps for indoor mobile robot navigation,'' \emph{Artif. Intell.}, vol. 99, no. 1, pp. 21--71, 1998.
+\bibitem{kuipers2000} B. Kuipers, ``The spatial semantic hierarchy,'' \emph{Artif. Intell.}, vol. 119, no. 1--2, pp. 191--233, 2000.
+\bibitem{muravyev2023} K. Muravyev and K. Yakovlev, ``Evaluation of topological mapping methods in indoor environments,'' \emph{IEEE Access}, vol. 11, pp. 132683--132698, 2023.
+\bibitem{fox1999} D. Fox, W. Burgard, F. Dellaert, and S. Thrun, ``Monte Carlo localization: Efficient position estimation for mobile robots,'' in \emph{Proc. AAAI}, 1999, pp. 343--349.
+\bibitem{macenski2020nav2} S. Macenski, F. Mart\'in, R. White, and J. Gin\'es Clavero, ``The Marathon 2: A navigation system,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2020, pp. 2718--2725.
+\bibitem{lu2014} D. V. Lu, D. Hershberger, and W. D. Smart, ``Layered costmaps for context-sensitive navigation,'' in \emph{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2014, pp. 709--715.
+\bibitem{murartal2015} R. Mur-Artal, J. M. M. Montiel, and J. D. Tard\'os, ``ORB-SLAM: A versatile and accurate monocular SLAM system,'' \emph{IEEE Trans. Robot.}, vol. 31, no. 5, pp. 1147--1163, 2015.
+\bibitem{xu2019} L. Xu, C. Feng, V. R. Kamat, and C. C. Menassa, ``An occupancy grid mapping enhanced visual SLAM for real-time locating applications in indoor GPS-denied environments,'' \emph{Autom. Constr.}, vol. 104, pp. 230--245, 2019.
+\bibitem{katz2003} R. A. Katz and S. M. Pizer, ``Untangling the Blum medial axis transform,'' \emph{Int. J. Comput. Vis.}, vol. 55, no. 2, pp. 139--153, 2003.
+\bibitem{lee1994} T. C. Lee, R. L. Kashyap, and C. N. Chu, ``Building skeleton models via 3-D medial surface axis thinning algorithms,'' \emph{CVGIP: Graph. Models Image Process.}, vol. 56, no. 6, pp. 462--478, 1994.
+\bibitem{ronneberger2015} O. Ronneberger, P. Fischer, and T. Brox, ``U-Net: Convolutional networks for biomedical image segmentation,'' in \emph{Proc. MICCAI}, 2015, pp. 234--241.
+\bibitem{hart1968} P. E. Hart, N. J. Nilsson, and B. Raphael, ``A formal basis for the heuristic determination of minimum cost paths,'' \emph{IEEE Trans. Syst. Sci. Cybern.}, vol. 4, no. 2, pp. 100--107, 1968.
+\bibitem{douglas1973} D. H. Douglas and T. K. Peucker, ``Algorithms for the reduction of the number of points required to represent a digitized line or its caricature,'' \emph{Cartographica}, vol. 10, no. 2, pp. 112--122, 1973.
+\bibitem{croes1958} G. A. Croes, ``A method for solving traveling-salesman problems,'' \emph{Oper. Res.}, vol. 6, no. 6, pp. 791--812, 1958.
+\end{thebibliography}
+
+\end{document}

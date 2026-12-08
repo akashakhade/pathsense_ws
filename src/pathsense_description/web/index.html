@@ -80,7 +80,7 @@
 
 <div class="cam">
   <img id="camImg" alt="" style="visibility:hidden">
-  <div class="msg" id="camMsg">Camera view needs web_video_server<br>(started by phone_remote.launch.py)</div>
+  <div class="msg" id="camMsg">Waiting for the camera…<br>(start the demo with --phone)</div>
   <div class="tabs">
     <span class="tab sel" data-topic="/camera/front/image_raw">Front</span>
     <span class="tab" data-topic="/camera/stair/image_raw">Stair</span>
@@ -195,6 +195,12 @@
   joy.addEventListener('mousedown', e => { start(e); const mm = ev => move(ev);
     const mu = () => { end(); removeEventListener('mousemove', mm); removeEventListener('mouseup', mu); };
     addEventListener('mousemove', mm); addEventListener('mouseup', mu); });
+  // Safety: stop driving if the phone locks, the browser goes to the background, or the
+  // connection drops while the joystick is held (twist_mux also stops after 0.5 s of silence).
+  document.addEventListener('visibilitychange', () => { if (document.hidden) end(); });
+  addEventListener('pagehide', end);
+  addEventListener('blur', end);
+  ros.on('close', end);
 
   // ---------- STOP: zero velocity for 1.5 s + cancel automation ----------
   document.getElementById('stopBtn').onclick = () => {
@@ -215,7 +221,8 @@
   // ---------- camera (web_video_server on port 8080) ----------
   const img = document.getElementById('camImg'), camMsg = document.getElementById('camMsg');
   function showCam(topic) {
-    img.src = `http://${host}:8080/stream?topic=${topic}&type=mjpeg&quality=60&width=640&height=360`;
+    // 480x270 at quality 50 keeps the laptop's encoding load and the Wi-Fi traffic low
+    img.src = `http://${host}:8080/stream?topic=${topic}&type=mjpeg&quality=50&width=480&height=270`;
   }
   // MJPEG streams don't always fire 'load', so check for decoded frames instead
   setInterval(() => { const ok = img.naturalWidth > 0; camMsg.style.display = ok ? 'none' : 'grid'; img.style.visibility = ok ? 'visible' : 'hidden'; }, 1000);

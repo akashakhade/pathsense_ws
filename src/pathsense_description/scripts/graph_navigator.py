@@ -34,7 +34,7 @@ import rclpy
 from ament_index_python.packages import get_package_share_directory
 from geometry_msgs.msg import Point, PointStamped, PoseStamped, Twist
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
-from nav_msgs.msg import Path
+from nav_msgs.msg import OccupancyGrid, Path
 from rclpy.parameter import Parameter
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from rclpy.time import Time
@@ -99,6 +99,10 @@ class GraphNavigator(BasicNavigator):
         self.abort = False
         self.status_text = 'Idle: at lobby'
         self.last_phone = 0.0
+        # live global costmap (plan + what the LiDAR sees): waypoints inside new obstacles are dropped
+        self.costmap = None
+        self.create_subscription(OccupancyGrid, '/global_costmap/costmap',
+                                 lambda m: setattr(self, 'costmap', m), 1)
         self.create_subscription(String, '/robot_command', lambda m: self.commands.append(m.data.strip()), 10)
         self.create_subscription(Twist, '/cmd_vel_phone', self.on_phone, 10)
         self.status_pub = self.create_publisher(String, '/robot_status', 10)
@@ -230,7 +234,29 @@ class GraphNavigator(BasicNavigator):
             ps.pose.orientation.z, ps.pose.orientation.w = yaw_quat(yaw)
             poses.append(ps)
             prev = (x, y)
-        return poses
+        return self._free_poses(poses)
+
+    BLOCKED_COST = 99    # costmap value (0-100) from which a waypoint counts as inside an obstacle
+
+    def _free_poses(self, poses):
+        """Drop intermediate waypoints that the live costmap shows inside an obstacle (furniture,
+        boxes, people: anything that is not on the floor plan). Nav2 cannot plan *to* such a
+        pose and would give up on the whole route, although it can plan *around* it."""
+        m = self.costmap
+        if m is None or len(poses) < 2:
+            return poses
+        info = m.info
+        keep = []
+        for ps in poses[:-1]:                     # the final goal stays: NavFn has a goal tolerance
+            c = int((ps.pose.position.x - info.origin.position.x) / info.resolution)
+            r = int((ps.pose.position.y - info.origin.position.y) / info.resolution)
+            if 0 <= c < info.width and 0 <= r < info.height and \
+                    m.data[r * info.width + c] >= self.BLOCKED_COST:
+                self.get_logger().info(f'  waypoint ({ps.pose.position.x:.1f}, {ps.pose.position.y:.1f}) '
+                                       'is inside an obstacle that is not on the plan: skipped')
+                continue
+            keep.append(ps)
+        return keep + poses[-1:]
 
     def go_to(self, goal, timeout=None, on_feedback=None):
         """Drive to `goal` along the graph. Returns a dict with the outcome:
@@ -240,7 +266,7 @@ class GraphNavigator(BasicNavigator):
         t_start = self.sim_now()
         pos = self.robot_xy()
         if pos is not None:                       # start from wherever the robot really is
-            self.current = self.g.nearest(*pos)
+            self.current = self._start_node(pos, goal)
         while True:
             path_nodes, cost = self.g.route(self.current, goal)
             if path_nodes is None:
@@ -274,7 +300,15 @@ class GraphNavigator(BasicNavigator):
                 if self.g.nodes[goal]['type'] == 'room':
                     self.visited.add(goal)
                 break
-            # Nav2 gave up: block the route edge nearest to where the robot is and replan
+            # Nav2 gave up. First retry the same route once: the costmap has now seen the
+            # obstacle, so waypoints inside it are dropped. Then block the edge and replan.
+            if not info.get('retried'):
+                info['retried'] = True
+                self.get_logger().warn('Nav2 could not follow the route: retrying it without '
+                                       'waypoints that are now inside obstacles')
+                pos = self.robot_xy() or self.last_xy
+                self.current = self._start_node(pos, goal)
+                continue
             if info['replans'] >= self.max_replans:
                 info['reason'] = 'nav2_failed'
                 break
@@ -285,7 +319,8 @@ class GraphNavigator(BasicNavigator):
                 break
             self.g.blocked.add(frozenset(edge))
             info['replans'] += 1
-            self.current = edge[0]
+            info['retried'] = False
+            self.current = self._start_node((x, y), goal)
             self.get_logger().warn(f'Stuck near edge {edge[0]} - {edge[1]}: blocked it, replanning '
                                    f'({info["replans"]}/{self.max_replans})')
         info['nav_s'] = self.sim_now() - t_start
@@ -293,12 +328,25 @@ class GraphNavigator(BasicNavigator):
         if not info['success']:
             pos = self.robot_xy() or self.last_xy
             self.current = self.g.nearest(*pos)
-            self.get_logger().warn(f'Could not reach {goal} ({info["reason"]}); robot is near node {self.current}')
-            self.set_status(f'Failed: could not reach {goal}')
+            if info['reason'] == 'stopped':
+                self.get_logger().info(f'Stopped before {goal}; robot is near node {self.current}')
+                self.set_status(f'Stopped: route to {goal} cancelled')
+            else:
+                self.get_logger().warn(f'Could not reach {goal} ({info["reason"]}); robot is near node {self.current}')
+                self.set_status(f'Failed: could not reach {goal}')
         else:
             self.set_status(f'Idle: at {goal}')
         self.publish_graph()
         return info
+
+    def _start_node(self, xy, goal, k=6):
+        """Nearest graph node to the robot that still has a route to the goal (after an edge
+        is blocked, the very nearest node can be cut off on the far side of the block)."""
+        near = sorted(self.g.nodes, key=lambda n: math.dist(self.g.xy(n), xy))[:k]
+        for n in near:
+            if self.g.route(n, goal)[0] is not None:
+                return n
+        return near[0]
 
     def _stuck_edge(self, path_nodes, x, y):
         """Route edge closest to the robot, ahead of the last node the robot passed."""
