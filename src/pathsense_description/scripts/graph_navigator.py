@@ -328,8 +328,12 @@ class GraphNavigator(BasicNavigator):
         if not info['success']:
             pos = self.robot_xy() or self.last_xy
             self.current = self.g.nearest(*pos)
-            self.get_logger().warn(f'Could not reach {goal} ({info["reason"]}); robot is near node {self.current}')
-            self.set_status(f'Failed: could not reach {goal}')
+            if info['reason'] == 'stopped':
+                self.get_logger().info(f'Stopped before {goal}; robot is near node {self.current}')
+                self.set_status(f'Stopped: route to {goal} cancelled')
+            else:
+                self.get_logger().warn(f'Could not reach {goal} ({info["reason"]}); robot is near node {self.current}')
+                self.set_status(f'Failed: could not reach {goal}')
         else:
             self.set_status(f'Idle: at {goal}')
         self.publish_graph()

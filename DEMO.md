@@ -54,7 +54,49 @@ ros2 run pathsense_description demo.sh ground slam       # build the map live wi
 ros2 run pathsense_description demo.sh ground prior --gui       # also open the Gazebo 3D window (slower)
 ros2 run pathsense_description demo.sh ground prior --cameras   # simulate the two cameras (slower)
 ros2 run pathsense_description demo.sh ground prior --no-rviz   # no RViz (only for very slow laptops)
+ros2 run pathsense_description demo.sh ground prior --phone     # phone remote: live camera + control panel
 ```
+
+## Phone remote: live camera and control panel
+
+Show the robot's camera on your phone and drive it from there.
+
+**Once, with internet** (on the laptop):
+
+```bash
+sudo apt install ros-jazzy-rosbridge-server ros-jazzy-web-video-server
+```
+
+**Start the demo with `--phone`:**
+
+```bash
+ros2 run pathsense_description demo.sh ground prior --phone
+```
+
+When it prints `phone remote is ready`, it also prints an address such as `http://192.168.1.5:8000`.
+Open that address in the phone's browser (Chrome or Safari). The phone and the laptop must be on the
+**same Wi-Fi**, or connect the laptop to the **phone's hotspot**.
+
+| On the phone | What it does |
+|---|---|
+| Camera view, **Front / Stair** | live picture from the robot's front camera or its downward stair camera |
+| **STOP** (red) | stops the robot at once and cancels the current route |
+| **Joystick** | drive by hand; let go and the robot stops. Automation continues ½ s after you let go |
+| **Max speed** | top speed of the joystick (0.1–1.0 m/s) |
+| **Room… + Go**, **Tour**, **Lobby**, **Cancel** | the same commands as typing in the terminal |
+| **Climbing arms** | move the stair-climbing arms (Drive, Fold, Vertical, Press, Up, Down) |
+
+The phone always has priority over automatic navigation. For safety the robot also stops if the
+phone locks its screen, the browser is switched away, or the Wi-Fi connection drops while you drive.
+
+`--phone` turns the cameras on, which makes the simulation a little slower. On a slow laptop, close
+other programs.
+
+| Problem | Fix |
+|---|---|
+| Page does not open on the phone | same Wi-Fi? Try the hotspot. Check the firewall: `sudo ufw allow 8000,8080,9090/tcp` |
+| Page opens, but says "reconnecting…" | port 9090 is blocked: same firewall command as above |
+| Camera stays black | port 8080 is blocked, or the demo was started without `--phone` |
 
 ## If something goes wrong
 
